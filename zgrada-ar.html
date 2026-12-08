@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Ladučka 54 · AR</title>
-<meta name="claude:search" content="3D model stambene zgrade za proširenu stvarnost na dva mobitela. Jedan mobitel upravlja modelom (krov, katovi, tlocrt, šetnja), a drugi kamerom gleda zgradu kao maketu na ispisanom znaku na stolu. Figurica pokazuje gdje upravljač šeće. Arhitektonska maketa u AR-u.">
+<title>Zgrada · AR</title>
+<meta name="claude:search" content="3D model stambene zgrade za proširenu stvarnost na više mobitela. Jedan mobitel upravlja modelom (krov, katovi, tlocrt, šetnja), drugi kamerom gleda zgradu kao maketu na stolu, sa znakom ili bez njega, a treći u kartonskim naočalama hoda kroz zgradu joystickom. Arhitektonska maketa u AR-u i VR-u.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -129,7 +129,7 @@ dialog .x{position:absolute;right:10px;top:8px;border:0;background:transparent;c
 .tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
 .tab{font-family:var(--f-body);font-size:14px;font-weight:500;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:4px;padding:6px 10px;cursor:pointer}
 .tab[aria-selected="true"]{color:var(--fg);border-color:var(--line);background:var(--bg)}
-/* v9.49: kartice kao jasni gumbi (Toni) – svaka uokvirena, odabrana ispunjena kao gumbi modela */
+/* v9.49: kartice kao jasni gumbi – svaka uokvirena, odabrana ispunjena kao gumbi modela */
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}.tabs .status{grid-column:1/-1;margin-left:0}
 .tab{color:var(--fg);background:var(--paper);border:1px solid var(--line);padding:9px 10px;text-align:center}
 .tab:hover{border-color:var(--fg)}
@@ -177,49 +177,49 @@ header{align-items:center}
 
 <div class="wrap">
   <header>
-    <h1>Ladučka 54 · AR</h1>
+    <h1>Zgrada · AR</h1>
     <div class="hbtn"><button class="t" id="bData" aria-expanded="false" aria-controls="mg" hidden>Podaci o zgradi</button><button class="t" id="bSave">Spremi</button></div>
   </header>
   <div class="draft" id="draftBar" hidden><span id="draftTxt"></span><button class="t" id="dRestore">Vrati izmjene</button><button class="t" id="dDrop">Odbaci</button></div>
 
-  <details class="box sect mg" id="mg">
-    <summary class="lbl">Podaci o zgradi</summary>
+  <details class="box sect mg" id="mg" hidden>
+    <summary class="lbl"></summary>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="upr" aria-selected="true">Upravljanje</button>
-      <button class="tab" role="tab" data-tab="rad" aria-selected="false">Obavljeni radovi</button>
-      <button class="tab" role="tab" data-tab="pro" aria-selected="false">Godišnji proračun</button>
-      <button class="tab" role="tab" data-tab="kon" aria-selected="false">Kontakti služba</button>
-      <button class="tab" role="tab" data-tab="dok" aria-selected="false">Dokumenti</button>
+      <button class="tab" role="tab" data-tab="upr" aria-selected="true"></button>
+      <button class="tab" role="tab" data-tab="rad" aria-selected="false"></button>
+      <button class="tab" role="tab" data-tab="pro" aria-selected="false"></button>
+      <button class="tab" role="tab" data-tab="kon" aria-selected="false"></button>
+      <button class="tab" role="tab" data-tab="dok" aria-selected="false"></button>
       <span class="status" id="dbStatus">Učitavam podatke…</span>
     </div>
 
     <div class="pane" data-pane="upr">
       <form id="fSet" class="form">
-        <label for="s_pricuva">Pričuva (€/m² mjesečno)</label><input id="s_pricuva" inputmode="decimal">
-        <label for="s_upravitelj">Upravitelj</label><input id="s_upravitelj">
-        <label for="s_iban">Račun pričuve (IBAN)</label><input id="s_iban">
-        <label for="s_poziv">Poziv na broj (šifra ulaza)</label><input id="s_poziv">
-        <label for="s_potrosac">Broj potrošača (zgrada)</label><input id="s_potrosac">
-        <label for="s_sifra">Šifra objekta za provjeru računa (stan potkrovlje)</label><input id="s_sifra">
-        <label for="s_oibz">OIB zgrade</label><input id="s_oibz" placeholder="dobiva se nakon novog međuvlasničkog ugovora">
-        <label for="s_oib">OIB upravitelja</label><input id="s_oib">
-        <label for="s_ugovor">Broj ugovora s upraviteljem</label><input id="s_ugovor">
-        <label for="s_ovlast">Ovlast predstavnika bez suvlasnika</label><input id="s_ovlast">
-        <label for="s_pin">Video nadzor – PIN</label><input id="s_pin">
-        <label for="s_link">Stanje računa zgrade (poveznica)</label><input id="s_link" inputmode="url">
-        <label for="s_link2">E-usluge – Holding voda i smeće (poveznica)</label><input id="s_link2" inputmode="url">
-        <div class="row"><button class="t pri" type="submit" id="sSave">Spremi</button><a class="t lnk" id="sLink" href="#" target="_blank" rel="noopener">Stanje računa zgrade ↗</a><a class="t lnk" id="sLink2" href="#" target="_blank" rel="noopener">E-usluge (voda i smeće) ↗</a><span class="msg" id="sMsg"></span></div>
+        <input id="s_pricuva" inputmode="decimal">
+        <input id="s_upravitelj">
+        <input id="s_iban">
+        <input id="s_poziv">
+        <input id="s_potrosac">
+        <input id="s_sifra">
+        <input id="s_oibz">
+        <input id="s_oib">
+        <input id="s_ugovor">
+        <input id="s_ovlast">
+        <input id="s_pin">
+        <input id="s_link" inputmode="url">
+        <input id="s_link2" inputmode="url">
+        <div class="row"><button class="t pri" type="submit" id="sSave">Spremi</button><a class="t lnk" id="sLink" href="#" target="_blank" rel="noopener"></a><a class="t lnk" id="sLink2" href="#" target="_blank" rel="noopener"></a><span class="msg" id="sMsg"></span></div>
       </form>
       <div class="tw"><table class="tbl" id="tPric"></table></div>
-      <p class="note">Pričuva se za svaki stan računa automatski: površina × iznos po m². Klik na redak otvara stan; podatke stana mijenjaš gumbom <b>Uredi podatke</b> na kartici stana.</p>
+      
     </div>
 
     <div class="pane" data-pane="rad" hidden>
       <form id="fRad" class="form inline">
-        <label for="r_datum">Datum ili godina</label><input id="r_datum" placeholder="2021 ili 10. 11. 2026.">
-        <label for="r_gdje">Gdje</label><select id="r_gdje"><option>Zgrada</option><option>Stan potkrovlje</option></select>
-        <label for="r_opis">Opis radova</label><input id="r_opis" placeholder="npr. pregled gromobrana">
-        <label for="r_iznos">Iznos (€)</label><input id="r_iznos" inputmode="decimal">
+        <input id="r_datum">
+        <select id="r_gdje"><option></option><option></option></select>
+        <input id="r_opis">
+        <input id="r_iznos" inputmode="decimal">
         <div class="row"><button class="t pri" type="submit">Dodaj</button><span class="msg" id="rMsg"></span></div>
       </form>
       <div class="tw"><table class="tbl" id="tRad"></table></div>
@@ -227,44 +227,38 @@ header{align-items:center}
 
     <div class="pane" data-pane="pro" hidden>
       <form id="fPro" class="form inline">
-        <label for="p_god">Godina</label><input id="p_god" inputmode="numeric" placeholder="2026./2027.">
-        <label for="p_plan">Planirano (€)</label><input id="p_plan" inputmode="decimal">
-        <label for="p_utr">Utrošeno (€)</label><input id="p_utr" inputmode="decimal">
-        <label for="p_nap">Napomena</label><input id="p_nap">
+        <input id="p_god" inputmode="numeric">
+        <input id="p_plan" inputmode="decimal">
+        <input id="p_utr" inputmode="decimal">
+        <input id="p_nap">
         <div class="row"><button class="t pri" type="submit">Dodaj</button><span class="msg" id="pMsg"></span></div>
       </form>
       <div class="tw"><table class="tbl" id="tPro"></table></div>
-      <p class="note">Ovdje će se kasnije moći učitati i godišnji program upravljanja i godišnji izvještaj (PDF).</p>
+      
     </div>
 
     <div class="pane" data-pane="kon" hidden>
       <form id="fKon" class="form inline">
-        <label for="k_kat">Služba</label><input id="k_kat" placeholder="npr. Elektra">
-        <label for="k_ime">Ime / tvrtka</label><input id="k_ime">
-        <label for="k_tel">Telefon</label><input id="k_tel">
-        <label for="k_mail">E-mail</label><input id="k_mail">
-        <label for="k_nap">Napomena</label><input id="k_nap">
+        <input id="k_kat">
+        <input id="k_ime">
+        <input id="k_tel">
+        <input id="k_mail">
+        <input id="k_nap">
         <div class="row"><button class="t pri" type="submit" id="kSave">Dodaj</button><button class="t" type="button" id="kCancel" hidden>Odustani</button><span class="msg" id="kMsg"></span></div>
       </form>
       <div class="tw"><table class="tbl" id="tKon"></table></div>
     </div>
 
     <div class="pane" data-pane="dok" hidden>
-      <ul class="docs">
-        <li><span>Međuvlasnički ugovor 2026.</span><span class="pill q">još nije učitano</span></li>
-        <li><span>Ugovor o upravljanju</span><span class="pill q">još nije učitano</span></li>
-        <li><span>Odluka suvlasnika (MVU i UOU) 2026.</span><span class="pill q">još nije učitano</span></li>
-        <li><span>Zapisnik o godišnjem pregledu zgrade 2026.</span><span class="pill q">još nije učitano</span></li>
-        <li><span>Godišnji program upravljanja 2026./2027.</span><span class="pill q">još nije učitano</span></li>
-      </ul>
-      <p class="note">Mjesto za dokumente zgrade. Učitavanje datoteka dodajemo kad budu spremne.</p>
+      <ul class="docs"></ul>
+      
     </div>
   </details>
 
   <details class="box sect" id="d3d" open>
     <summary class="lbl">Model zgrade</summary>
     <div class="stage">
-      <canvas id="c" aria-label="3D model zgrade Ladučka 54"></canvas>
+      <canvas id="c" aria-label="3D model zgrade"></canvas>
       <div class="tools">
         <div class="tgrid">
           <div class="seg seg1" id="modeSeg" role="group" aria-label="Prikaz"><button class="t" data-mode="model" aria-pressed="true">Model</button><button class="t" data-mode="names" aria-pressed="false">Imena</button><button class="t" data-mode="rohbau" aria-pressed="false">Rohbau</button><button class="t" data-mode="plan" aria-pressed="false">Tlocrt</button><button class="t" data-mode="walk" aria-pressed="false">Šetnja</button></div>
@@ -347,14 +341,16 @@ header{align-items:center}
           <tr><td>Tlocrt prizemlja (približno)</td><td class="n">8,1 × 8,6 m</td></tr>
           <tr><td>Katovi – istaknuti prema ulici</td><td class="n">+1,33 m</td></tr>
           <tr><td>Ukupna površina stanova</td><td class="n">226,83 m²</td></tr>
+          
+          
         </table>
-        <p class="note">Model je pojednostavljen blok prema tlocrtima i presjeku (projekt P. Čaklović). Zakošeni lijevi zid je ucrtan; unutarnji zidovi zasad za potkrovlje i III. kat (gumb Tlocrt). Lijeva vertikala dimnjaka prolazi kroz WC stana potkrovlje na III. katu; desna je ucrtana nasuprot, približno. Vertikale dimnjaka idu <b>skroz uz bočni zid</b>: lijeva uz lijevi, desna uz desni zid zgrade. Prema fotografiji obje izlaze na sljemenu krova. Krov počinje na približno +10,0 m, pa kosina prolazi kroz III. kat (kosi stropovi kod oba stana). Potkrovlje je cijelo potkrovlje. desni stan balkon uvučen je u prednju kosinu na razini III. kata, a balkon potkrovlje u stražnju kosinu na razini potkrovlja (položaj privremen).</p>
+        <p class="note">Model je pojednostavljen blok prema tlocrtima i presjeku. Zakošeni lijevi zid je ucrtan; unutarnji zidovi zasad za potkrovlje i III. kat (gumb Tlocrt). Lijeva vertikala dimnjaka prolazi kroz WC stana potkrovlje na III. katu; desna je ucrtana nasuprot, približno. Vertikale dimnjaka idu <b>skroz uz bočni zid</b>: lijeva uz lijevi, desna uz desni zid zgrade. Prema fotografiji obje izlaze na sljemenu krova. Krov počinje na približno +10,0 m, pa kosina prolazi kroz III. kat (kosi stropovi kod oba stana). Potkrovlje je cijelo potkrovlje. desni stan balkon uvučen je u prednju kosinu na razini III. kata, a balkon potkrovlje u stražnju kosinu na razini potkrovlja (položaj privremen).</p>
       
     <h3 class="lbl" style="margin:14px 0 4px">Nacrti · tlocrti katova</h3>
     <div class="planbar"><span class="seg" id="npSeg"><button class="t" data-np="0" aria-pressed="true">Prizemlje</button><button class="t" data-np="1" aria-pressed="false">I.</button><button class="t" data-np="2" aria-pressed="false">II.</button><button class="t" data-np="3" aria-pressed="false">III.</button><button class="t" data-np="4" aria-pressed="false">Potkr.</button></span>
       <button class="t" id="npDl">Preuzmi sve listove (za ispis / PDF)</button></div>
     <div id="npSheet" class="npsheet"></div>
-    <p class="npnote">Listovi su izrađeni iz modela (zidovi i prozori očitani s nacrta za legalizaciju, kote prepisane s originala). Preuzeta datoteka ima 5 listova A4 u mjerilu 1:100 – otvori je i odaberi Ispis → Spremi kao PDF.</p>
+    <p class="npnote">Listovi su izrađeni iz modela. Preuzeta datoteka ima 5 listova A4 u mjerilu 1:100 – otvori je i odaberi Ispis → Spremi kao PDF.</p>
   </details>
 
   <details class="box sect" id="dNotes">
@@ -373,13 +369,13 @@ header{align-items:center}
 <div class="sig">© 2026 Toni Lončar · CC BY-NC <button class="ib" id="infoBtn" aria-label="Informacije o aplikaciji">i</button></div>
 <dialog id="info">
   <button class="x" id="infoX" aria-label="Zatvori">✕</button>
-  <h3>Ladučka 54 · AR</h3>
-  <p>Verzija 1.1 · 08. 12. 2026.</p>
+  <h3>Zgrada · AR</h3>
+  <p>Verzija 1.2 · 08. 12. 2026.</p>
   <p>Autor: Toni Lončar</p>
   <p>Kontakt: TLaplikacije@gmail.com</p>
   <p>© 2026 Toni Lončar · CC BY-NC</p>
 </dialog>
-<style>/* AR inačica (v1.0): upravljač + promatrač u AR-u */
+<style>/* AR inačica: upravljač, promatrač u AR-u (sa znakom ili bez), kartonske naočale */
 #bObs,#vrObsSec{display:none!important}
 .arStart{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;padding:max(18px,env(safe-area-inset-top,0px)) 18px 60px;box-sizing:border-box}
 .arStart .in{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -388,36 +384,52 @@ header{align-items:center}
 .arBig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font-family:var(--f-body);background:var(--paper);color:var(--fg);border:1.5px solid var(--fg);border-radius:8px;padding:14px 16px;cursor:pointer;font-size:18px;font-weight:600}
 .arBig small{font-size:13px;font-weight:400;color:var(--muted)}
 .arBig.pri{background:var(--fg);color:var(--paper)}.arBig.pri small{color:var(--paper);opacity:.75}
-.arRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.arBox{cursor:default;gap:6px}
+.arRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.arRow .t{padding:9px 12px;font-size:14px}
 #arCode{font-size:22px;width:5.2em;padding:8px 10px;font-family:var(--f-mono);border:1.5px solid var(--fg);border-radius:6px;background:var(--paper);color:var(--fg)}
 .arMsg{font-size:13px;color:var(--accent);min-height:1.2em}
 .arHost{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));z-index:70;display:flex;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--fg);border-radius:8px;padding:4px 6px 4px 12px;font-size:13px;white-space:nowrap}
 .arHost b{font-family:var(--f-mono);font-size:18px;letter-spacing:.12em}
-.stage.ar{background:transparent!important;position:fixed;inset:0;height:auto;min-height:0;border:0;border-radius:0;z-index:90;background:#000!important}
+.stage.ar{position:fixed;inset:0;height:auto;min-height:0;border:0;border-radius:0;z-index:90;background:#000!important}
 .stage.ar>:not(canvas):not(#arVid):not(#arTop):not(#arSt){display:none!important}
 .stage.ar #c{position:absolute;inset:0;z-index:2;cursor:default}
 #arVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-#arTop{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:3;display:flex;justify-content:space-between;gap:8px;align-items:center}
-#arTop .t{background:rgba(255,255,255,.88);color:#111;border-color:#fff}
-#arTop span{background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:5px 9px;font-size:13px}
-#arSt{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:7px 12px;font-size:14px;max-width:86%;text-align:center}
+#arTop,#xrTop{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:3;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#arTop .t,#xrUi .t{background:rgba(255,255,255,.9);color:#111;border-color:#fff}
+#arTop span,#xrTop span{background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:5px 9px;font-size:13px}
+#arSt,#xrSt{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:7px 12px;font-size:14px;max-width:86%;text-align:center}
+#xrUi{position:fixed;inset:0;z-index:95;font-family:var(--f-body);pointer-events:none}
+#xrUi .t{pointer-events:auto}
+#xrMove{position:absolute;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.mkScr{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#333;font-size:14px;padding:10px;box-sizing:border-box;text-align:center}
+.mkScr svg{width:min(94vw,82vh);height:min(94vw,82vh);display:block}
 </style>
 <div class="arStart" id="arStart">
   <div class="in">
-    <h2>Ladučka 54 · AR</h2>
-    <p>Jedan mobitel upravlja zgradom, drugi je gleda u AR-u kako niče iz znaka na stolu.</p>
-    <button class="arBig pri" id="arBtnHost">🎛 Upravljam<small>Obična aplikacija. Dobiješ šifru za promatrača.</small></button>
-    <div class="arBig" style="cursor:default">👁 Gledam u AR-u<small>Upiši šifru s mobitela upravljača, pa usmjeri kameru na znak.</small>
-      <div class="arRow" style="margin-top:8px"><input id="arCode" inputmode="numeric" maxlength="4" placeholder="šifra" aria-label="Šifra upravljača"><button class="t pri" id="arBtnJoin">Spoji i pokreni kameru</button></div>
-      <button class="t" id="arBtnSolo" style="margin-top:6px">Samo kamera, bez upravljača (proba)</button>
+    <h2>Zgrada · AR</h2>
+    <p>Jedan mobitel upravlja zgradom. Drugi je gleda u AR-u kao maketu na stolu, a treći može biti u kartonskim naočalama.</p>
+    <button class="arBig pri" id="arBtnHost">🎛 Upravljam<small>Obična aplikacija. Dobiješ šifru za promatrače.</small></button>
+    <div class="arBig arBox">Šifra upravljača
+      <input id="arCode" inputmode="numeric" maxlength="4" placeholder="šifra" aria-label="Šifra upravljača">
+      <small>Bez šifre = proba bez upravljača.</small>
     </div>
+    <div class="arBig arBox">👁 Gledam u AR-u
+      <div class="arRow"><button class="t pri" id="arBtnMark">📷 Sa znakom</button><button class="t pri" id="arBtnXr">📱 Bez znaka (Android)</button></div>
+      <small>Sa znakom: kamera traži znak (papir ili ekran). Bez znaka: dodirneš stol i zgrada stane tamo – samo Android s Chromeom.</small>
+    </div>
+    <button class="arBig" id="arBtnKart">🥽 Kartonske naočale<small>Vidiš što pokazuje upravljač. Kad on pokrene Šetnju, ti hodaš joystickom (8BitDo).</small></button>
     <div class="arMsg" id="arMsg"></div>
-    <button class="arBig" id="arBtnPrint">🖨 Znak za ispis<small>A4, crni kvadrat 18 cm. Ispiši bez prilagodbe veličine (100 %).</small></button>
-    <button class="t" id="arBtnPlain">Samo pregled, bez promatrača</button>
-    <p>Kamera radi samo na https adresi (npr. tvoj sajt ili karton). Oba mobitela trebaju internet.</p>
+    <div class="arBig arBox">Znak
+      <div class="arRow"><button class="t" id="arBtnPrint">🖨 Za ispis (A4, 18 cm)</button><button class="t" id="arBtnScreen">🖥 Prikaži na ovom ekranu</button></div>
+      <small>Ispiši bez prilagodbe veličine (100 %). Na ekranu (tablet, laptop, mobitel na stolu) maketa je razmjerno manja ili veća.</small>
+    </div>
+    <button class="t" id="arBtnPlain">Samo pregled, bez povezivanja</button>
+    <p>Kamera i povezivanje rade samo na https adresi (karton, tvoj sajt). Svi mobiteli trebaju internet.</p>
   </div>
 </div>
-<div class="arHost" id="arHost" hidden>Šifra <b id="arHostCode">····</b><span id="arHostN">čekam promatrača</span><button class="t" id="arHostX" aria-label="Prekini">✕</button></div>
+<div class="arHost" id="arHost" hidden>Šifra <b id="arHostCode">····</b><span id="arHostN">čekam</span><button class="t" id="arHostX" aria-label="Prekini">✕</button></div>
+<div id="xrUi" hidden><div id="xrTop"><span id="xrLab"></span><button class="t" id="xrExit">✕ Izađi</button></div><button class="t" id="xrMove" hidden>↻ Premjesti</button><div id="xrSt"></div></div>
 
 
 <script type="application/json" id="l54data" data-l54>{"stanovi": {}, "kontakti": {}, "radovi": {}, "proracun": {}, "zgrada": {"postavke": {}}, "meta": {"saved": "", "rev": 1}}</script>
@@ -3089,7 +3101,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const eur=v=>fmt(v)+' €';
 
 // stanje (puni se iz baze)
-let S={pricuva:0,upravitelj:'',iban:'',sifra:'',link:'',link2:''}; // AR: bez podataka o zgradi i stanarima
+let S={pricuva:0,upravitelj:'',iban:'',sifra:'',link:'',link2:''};
 const ST={}; let RAD=[], PRO=[]; let db=null, canWrite=null, editing=null, loadState='loading';
 const lab=id=>FLATS.find(f=>f.id===id)?.name||'';
 
@@ -3140,10 +3152,10 @@ function footprint(x0fn,x1,d0=0){ // oblik u ravnini (x, dubina)
   const s=new THREE.Shape();
   s.moveTo(x0fn(d0),d0);s.lineTo(x1,d0);s.lineTo(x1,DEPTH);s.lineTo(x0fn(DEPTH),DEPTH);s.closePath();return s;
 }
-// boje stanova (v9.42, Toni): zgrada je zadano cijela žuta; kad su uključena Imena, svaki stan dobije svoju boju; odabrani stan uvijek crveno
+// boje stanova (v9.42): zgrada je zadano cijela žuta; kad su uključena Imena, svaki stan dobije svoju boju; odabrani stan uvijek crveno
 const PFM=[]; // obojeni podovi stanova u tlocrtu
 const FLAT_COL={'PR-L':'#d9a441','PR-D':'#4f8a9a','I-L':'#c8743f','I-D':'#6f9a55','II-L':'#8a6cb2','II-D':'#cf6a8c','III-D':'#4f74c4','LM':'#a7b23a'};
-// zajedničko stubište (v9.39, Toni): 3/4 kruga po katu (270°) – polukrug unutar zida stubišta + četvrtina koja ulazi u kut (desno sprijeda, do x1/d0); preostala četvrtina (desno straga) je podest kata
+// zajedničko stubište (v9.39): 3/4 kruga po katu (270°) – polukrug unutar zida stubišta + četvrtina koja ulazi u kut (desno sprijeda, do x1/d0); preostala četvrtina (desno straga) je podest kata
 // 16 stepenica po katu, penje se ulijevo (suprotno od kazaljke gledano odozgo)
 const STAIR={cx:-0.04,cy:2.395,r0:0.08,r1:1.255,n:16,x1:1.18,d0:1.142,sweep:1.5*Math.PI}; // v9.66: četvrtina u kutu do lica zidova (kao otvor u deki) – zid i stepenice se nastavljaju bez loma
 // doseg stepenice u smjeru kuta a: u polukrugu do zida (r1), u četvrtini do ravnih zidova kuta
@@ -3201,10 +3213,10 @@ function flatMesh(geo,id,tok,g,y){
 }
 // desni stan balkon: III. kat desno, uvučen u prednju kosinu, skroz uz ulično pročelje
 const PB={x0:-0.03,x1:XR,d:1.25}; // desni stan usjek prema nacrtu krova: od strehe 111+14 cm, širina 407+10 od desnog ruba // desni stan balkon prema tlocrtu III. kata: cijela širina stana, 1,55 m dubine
-// tvoj balkon: potkrovlje, uvučen u stražnju kosinu (privremeni položaj)
+// balkon potkrovlja: potkrovlje, uvučen u stražnju kosinu (privremeni položaj)
 const TB={x0:-3.01,x1:-0.43,d:3.35,lo:1.86}; // otvor balkona prema nacrtu krova: 258 cm; od stražnjeg zida 186 … 335 cm (slaže se s tlocrtom potkrovlja) // lođa prema nacrtu krova: širina 2,58 m; otvor u krovu od 1,66 do 3,14 m od stražnjeg zida (vodoravno)
 // dimnjaci [x, dubina d]: lijevi u WC-u III. kata lijevo (s nacrta), desni nasuprot – približno
-const CH=[[-3.12,2.55],[3.555,2.65]]; // lijeva: izvan WC-a, uz vanjsku stranu njegova donjeg zida (kuhinja); desna: unutar WC-a/KP, uz unutarnju stranu donjeg zida (Toni)
+const CH=[[-3.12,2.55],[3.555,2.65]]; // lijeva: izvan WC-a, uz vanjsku stranu njegova donjeg zida (kuhinja); desna: unutar WC-a/KP, uz unutarnju stranu donjeg zida
 
 
 // unutarnje stubište potkrovlje (III. kat → potkrovlje), u metrima: stup xp, okret oko (xw,dc) polumjera r, izlaz na xe
@@ -3275,7 +3287,7 @@ function frontShift(P,from){const raw=P.px2,sh=FRONT_UP-from;P.px2=(x,y)=>{let [
 // III. kat: stražnji rub na nacrtu je kos (lijevo 23 cm dublje) – poravnaj ga s ostalim katovima na DEPTH
 function backFix(P){const raw=P.px2;P.px2=(x,y)=>{let [mx,mz]=raw(x,y);const d=-mz;if(d>DEPTH-1.0){const xe=432-20*(y-352)/706,de=-raw(xe,y)[1],w=Math.min(1,(d-(DEPTH-1.0))/0.6);mz+=(de-DEPTH)*w}return [mx,mz]};return P}
 
-// poravnanje zajedničkih elemenata kroz sve katove (potvrdio Toni):
+// poravnanje zajedničkih elemenata kroz sve katove :
 // jedno zavojito stubište na istoj osi i jedan nosivi zid između stanova straga
 const STAIR_AXIS=[0.0,2.42], PART_X=-0.16;
 function alignPlan(P,stairNow,partNow){const raw=P.px2;P.px2=(x,y)=>{let [mx,mz]=raw(x,y),d=-mz;
@@ -3379,7 +3391,7 @@ FLOORS.forEach((fl,i)=>{
     else{const m=new THREE.Mesh(geo,first.material);m.position.y=ATTIC_Y;m.userData=first.userData;addEdges(m);g.add(m);pickables.push(m)}
     __noKnee.push(g.children[g.children.length-1]);
   }
-  // bez uspravnih crta na nadozidima (bočno: potkrovlje i III. kat izgledaju kao jedna ploha) – Toni, v9.27
+  // bez uspravnih crta na nadozidima (bočno: potkrovlje i III. kat izgledaju kao jedna ploha) – v9.27
   for(const m of __noKnee)for(const e of m.children){if(!e.isLineSegments)continue;const p=e.geometry.attributes.position,keep=[];
     for(let k=0;k<p.count;k+=2){const vert=Math.abs(p.getX(k)-p.getX(k+1))<1e-4&&Math.abs(p.getZ(k)-p.getZ(k+1))<1e-4,z=-p.getZ(k),knee=Math.abs(z-KF)<1e-3||Math.abs(z-KB)<1e-3;
       if(!(vert&&knee))keep.push(p.getX(k),p.getY(k),p.getZ(k),p.getX(k+1),p.getY(k+1),p.getZ(k+1))}
@@ -3408,7 +3420,7 @@ FLOORS.forEach((fl,i)=>{
   const pv=PB.d/cosA;
   const uf=v=>xL(RF+v*cosA)-0.10, ub=v=>xL(RB-v*cosA)-0.10; // lijevi rub prati zakošeni zid
   plane(true,s=>{s.moveTo(uf(-ov),-ov);s.lineTo(PB.x0,-ov);s.lineTo(PB.x0,pv);s.lineTo(u1,pv);s.lineTo(u1,SL); /* zasjek ide do samog desnog ruba krova (bez trake strehe uz balkon) */s.lineTo(uf(SL),SL);s.closePath()});
-  // stražnja ploha – otvor za tvoj balkon
+  // stražnja ploha – otvor za balkon potkrovlja
   const tv0=(TB.lo+0.10)/cosA, tv1=(TB.d+0.10)/cosA;
   plane(false,s=>{s.moveTo(ub(-ov),-ov);s.lineTo(u1,-ov);s.lineTo(u1,SL);s.lineTo(ub(SL),SL);s.closePath();
     const hole=new THREE.Path();hole.moveTo(TB.x0,tv0);hole.lineTo(TB.x0,tv1);hole.lineTo(TB.x1,tv1);hole.lineTo(TB.x1,tv0);hole.closePath();s.holes.push(hole)});
@@ -3435,11 +3447,11 @@ const PLAN_III={ /* III. kat – zidovi s nacrta (cm); stup unutarnjeg stubišta
   walls:[],arcs:[],curves:[],stairs:[],
   rails:[[-6, -131.5, 50, -123], [50, -123, 90, -110], [90, -110, 130, -97], [130, -97, 400, -97], [400, -97, 400, -2]],
   windows:[[264.0,15.2,329.5,15.2,6.5],[-6.0,109.75,118.0,109.75,19.9,"d"],[126.2,396.0,126.2,486.0,16.5,"d",0.9,2.05]], winPolys:[[[264.0,12.0],[264.0,18.5],[329.5,18.5],[329.5,12.0]],[[-6.0,99.8],[-6.0,119.7],[118.0,119.7],[118.0,99.8]],[[134.5,396.0],[118.0,396.0],[118.0,486.0],[134.5,486.0]]],
-  glass:[{x0:-6,x1:118,d:109.75,h:2.2,bars:2}], // staklena stijena stubišta prema desni stan balkonu: cijela širina udubljenja, 2 položene prečke (Toni) // prozor desni stan kuhinje; prozor stubišta prema desni stan balkonu
+  glass:[{x0:-6,x1:118,d:109.75,h:2.2,bars:2}], // staklena stijena stubišta prema desni stan balkonu: cijela širina udubljenja, 2 položene prečke // prozor desni stan kuhinje; prozor stubišta prema desni stan balkonu
   post:[-155,504]
 };
 // Potkrovlje: stražnji rub x=490 ↔ d=8,64; gornji rub y=300 ↔ desni zid; 1 px ≈ 1,07 cm
-// mali prozor u zidu između stubišta i otvorenog balkona, po oznaci: oko 50 cm, x ≈ −2,45 … −1,95
+// mali prozor u zidu između stubišta i (otvorenog) balkona, po oznaci: oko 50 cm, x ≈ −2,45 … −1,95
 const PLAN_POT={ /* potkrovlje – iz kota i ispravljene fotke nacrta (v8.5), cm; nadozidi: sprijeda D 75–85, straga D 673–683 */
   cm:true, px2:(x,y)=>[x/100,-y/100], pxm:0.01,
   outer:[[-388, 683], [404, 683], [404, 75], [-333, 75]],
@@ -3447,7 +3459,7 @@ const PLAN_POT={ /* potkrovlje – iz kota i ispravljene fotke nacrta (v8.5), cm
   elev:[{x0:-344,x1:-110,d0:4.90,d1:5.20,holes:[[-225.5,-144.5,0.65,1.55]]}], // zid sobe prema balkonu: jedan komad s pravim otvorom prozora (v9.23)
   walls:[],arcs:[],rails:[],curves:[],stairs:[],
   planters:[[-355,650,-24,650]],  // žardinjera na rubu balkona
-  windows:[], winPolys:[], // mali prozor stubište → balkon: 80 cm, parapet 65, vrh 155 cm, desni rub uz ogradu otvora (Toni)
+  windows:[], winPolys:[], // mali prozor stubište → balkon: 80 cm, parapet 65, vrh 155 cm, desni rub uz ogradu otvora
   spiralFrom3:true
 };
 const planObjs=[];
@@ -3521,7 +3533,7 @@ function buildPlan(P,fi,floorY,floors){
     const bx=(sx,sy,sz,px,py,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);m.position.set(px,y0+py,z);add(m)};
     bx(w,h,0.02,(x0+x1)/2,h/2,glassMat);
     bx(w,0.05,0.07,(x0+x1)/2,0.025,fm);bx(w,0.05,0.07,(x0+x1)/2,h-0.025,fm);bx(0.05,h,0.07,x0+0.025,h/2,fm);bx(0.05,h,0.07,x1-0.025,h/2,fm);
-    for(let k=1;k<=gl.bars;k++)bx(w,0.05,0.07,(x0+x1)/2,h*k/(gl.bars+1),fm)} // prečke položene (Toni)
+    for(let k=1;k<=gl.bars;k++)bx(w,0.05,0.07,(x0+x1)/2,h*k/(gl.bars+1),fm)} // prečke položene
   // stubište: gazišta kao stepenice koje se penju (crtano na podu)
   for(const [x1,y1,x2,y2,n] of P.stairs){for(let k=0;k<n;k++){const t0=y1+(y2-y1)*k/n,t1=y1+(y2-y1)*(k+1)/n;
     const [ax,az]=P.px2(x1,t0),[bx,bz]=P.px2(x2,t1),h=0.06+k*0.05;
@@ -3603,8 +3615,8 @@ const ATTIC_IN=(()=>{const s=new THREE.Shape(),a=KF,b=KB;[[xL(b)*100,b*100],[XR*
   const S=LMST,h=new THREE.Path();h.moveTo(xL(S.dc-S.r)+0.20,S.dc-S.r);h.lineTo(S.xw,S.dc-S.r);h.lineTo(S.xw,S.dc);h.lineTo(S.xe,S.dc);h.lineTo(S.xe,S.dc+S.r);h.lineTo(xL(S.dc+S.r)+0.20,S.dc+S.r);h.closePath();s.holes.push(h); // otvor stubišta u podu potkrovlja
   return s})();
 // stropna ploča III. kata = pod potkrovlja (30 cm kao ostale; manja je samo po površini), s otvorom stubišta; nosi je potkrovlje
-// ZA KASNIJE (Toni): uz lijevi bočni zid pretpostavljamo dva vertikalna potpornja – jedan ~1,4 m od stražnjeg ugla, drugi uz ulični ugao prizemlja; istaknuti ih u modelu
-{const m=new THREE.Mesh(slab(ATTIC_IN,0.30),new THREE.MeshStandardMaterial({color:0xbdbab3,roughness:.9}));m.position.y=ATTIC_Y-0.30;m.userData.slab=true;groups[4].add(m);} // 30 cm (Toni) – spaja se s vrhom zidova III. kata
+// ZA KASNIJE: uz lijevi bočni zid pretpostavljamo dva vertikalna potpornja – jedan ~1,4 m od stražnjeg ugla, drugi uz ulični ugao prizemlja; istaknuti ih u modelu
+{const m=new THREE.Mesh(slab(ATTIC_IN,0.30),new THREE.MeshStandardMaterial({color:0xbdbab3,roughness:.9}));m.position.y=ATTIC_Y-0.30;m.userData.slab=true;groups[4].add(m);} // 30 cm – spaja se s vrhom zidova III. kata
 PLAN_POT.base=ATTIC_IN;
 buildPlan(PLAN_POT,4,ATTIC_Y,[['LM',ATTIC_IN,'--left'],['LM',window.__BAL,'--left-soft',0.012]]); // balkon potkrovlja svijetlije, kao desni stan
 buildPlan(PLAN_I,1,FLOORS[1].y,[['I-L',pxShape(PLAN_I,PLAN_I.flats['I-L']),'--left'],['I-D',pxShape(PLAN_I,PLAN_I.flats['I-D']),'--right']]);
@@ -3647,7 +3659,7 @@ const chimBars=[];const chim=new THREE.Group();chim.visible=false;scene.add(chim
 const chimMat=new THREE.MeshStandardMaterial({color:css('--chim'),roughness:.6}); // neprozirno, ne vidi se kroz zgradu
 for(const [x,d] of CH){
   const c=new THREE.Mesh(new THREE.BoxGeometry(0.42,1,0.42),chimMat);c.userData.top=roofY(d)+0.95;c.position.set(x,0,-d);chim.add(c);
-  const top=makeLabel(x<0?'vertikala L':'vertikala D');top.position.set(x,16.2,-d);c.userData.lab=top; /* v9.47: bez natpisa na vrhu (Toni) */chimBars.push(c);
+  const top=makeLabel(x<0?'vertikala L':'vertikala D');top.position.set(x,16.2,-d);c.userData.lab=top; /* v9.47: bez natpisa na vrhu */chimBars.push(c);
 }
 // susjedne zgrade (v9.37): jako grubi volumeni bez detalja, samo da se vidi gdje su; mjere PROCIJENJENE s fotki (ulica, zabat, dron)
 const neighGrp=new THREE.Group();neighGrp.visible=false;scene.add(neighGrp);
@@ -3662,7 +3674,7 @@ const neighGrp=new THREE.Group();neighGrp.visible=false;scene.add(neighGrp);
  // lijevo straga: niski sivi dio s vanjskim stubištem
  block([[-9.0,6.2],[xL(6.2)-g,6.2],[xL(9.8)-g,9.8],[-9.0,9.8]],3.3);
  // desno: viša žuta zgrada sa zelenim limenim krovom, nižim od našeg; malo uvučena od ulice
- block([[XR+g,0.0],[XR+7.5,0.0],[XR+7.5,10.5],[XR+g,10.5]],7.0); // malo niže (Toni); v9.46: pročelje u ravnini s našim ulazom u prizemlju (d=0)
+ block([[XR+g,0.0],[XR+7.5,0.0],[XR+7.5,10.5],[XR+g,10.5]],7.0); // malo niže; v9.46: pročelje u ravnini s našim ulazom u prizemlju (d=0)
 }
 // žljebovi (v9.34): oluci uz strehe i okomite cijevi – ono što se vidi na fotkama (ulica, zabat, dron); plavo da se vidi
 const gutGrp=new THREE.Group();gutGrp.visible=false;scene.add(gutGrp);
@@ -3697,11 +3709,11 @@ const cornGrp=new THREE.Group();cornGrp.visible=false;scene.add(cornGrp);
  pipe(P(xL(RB)-0.10,yE,dB),P(XR+0.10,yE,dB),G);
  // okomita cijev: prednji lijevi ugao (fotka s ulice) – niz rub pročelja do tla
  {const x=xL(-1.02)+0.10,d=-1.02-0.08;pipe(P(x,yE,dF),P(x,yE-0.25,d),D);pipe(P(x,yE-0.25,d),P(x,GND,d),D)}
- // spojna cijev: desni stan (viši) oluk ravno dolje u niži ulični oluk (Toni)
+ // spojna cijev: desni stan (viši) oluk ravno dolje u niži ulični oluk
  pipe(P(PB.x0,yP,dP),P(PB.x0,yE,dF),D);
  // okomita cijev: stražnji desni ugao (fotka sa stražnje strane) – niz ugao do tla
  {const x=XR-0.10,d=DEPTH+0.08;pipe(P(x,yE,dB),P(x,yE-0.25,d),D);pipe(P(x,yE-0.25,d),P(x,GND,d),D)}
- // v9.63: oluk uz gornji rub otvora balkona u stražnjoj kosini (Toni) – nije spojen na ostale; izlazi malo udesno i voda se slijeva po krovu do stražnjeg oluka
+ // v9.63: oluk uz gornji rub otvora balkona u stražnjoj kosini – nije spojen na ostale; izlazi malo udesno i voda se slijeva po krovu do stražnjeg oluka
  {const cA=HALF/Math.hypot(HALF,RIDGE-EAVE),top=d=>roofY(d)+0.14/cA,dU=RB-TB.d-0.10,dG=dU+0.06,yG=top(dU)+0.01,xo=TB.x0-0.25,dO=dG+0.12; // gornja ploha krova (debljina 14 cm); izljev na strani lijevog bočnog zida (gledano straga desno)
   pipe(P(TB.x1+0.03,yG,dG),P(TB.x0-0.04,yG,dG),G);
   pipe(P(TB.x0-0.04,yG,dG),P(xo,top(dG)+0.06,dG),D*0.8);pipe(P(xo,top(dG)+0.06,dG),P(xo,top(dO)+0.04,dO),D*0.8)} // kratki izljev na krov
@@ -3766,13 +3778,13 @@ const bE=document.getElementById('bExplode'),bC=document.getElementById('bChim')
 bE.onclick=()=>{if(walk)return;explodeT=explodeT?0:1;bE.setAttribute('aria-pressed',!!explodeT)};
 let planOn=false,planF=4,planAll=false,roofOn=true; // v9.55: katovi do potkrovlja; krov je zaseban prekidač
 const bAll=document.getElementById('bAll');
-const ROOF_DEF={model:true,names:false,rohbau:true,plan:false,walk:true}; // zadani krov po načinu (Toni)
+const ROOF_DEF={model:true,names:false,rohbau:true,plan:false,walk:true}; // zadani krov po načinu
 const roofVis=()=>roofOn&&(walk||planF===4);
 bAll.onclick=()=>{if(roofVis())roofOn=false;else{roofOn=true;planF=4}applyLook()}; // Krov: upali/ugasi u bilo kojem trenutku
 const bP=document.getElementById('bPlan'),pSeg=document.getElementById('planSeg');
 function applyLook(){const all=planOn&&planAll,op=all?0.12:1; // Model neproziran: boje se ne miješaju pri okretanju
   for(const m of pickables){m.material.opacity=op;m.material.depthWrite=op===1;m.visible=(all||!planOn)&&!(planOn&&wallsFull)} // v9.40: u tlocrtu/Rohbau se ispod vide tlocrti nižih katova, ne volumeni // Rohbau: samo zidovi i ploče (bez prozirnih volumena koji se preklapaju)
-  for(const o of planObjs)o.visible=planOn&&(all||walk||o.userData.planFloor<=planF)&&(o.userData.wh?.role!=='lintel'||!!o.userData.lintOn)&&!(o.userData.aboveCut&&o.userData.planFloor===planF&&!walk&&!wallsFull&&!all)&&(!o.userData.chimSec||chim.visible); // presjeci dimnjaka po katovima slijede gumb Dimnjaci // odabrani kat i svi ispod (Toni); stube iznad presjeka samo u Rohbau/šetnji
+  for(const o of planObjs)o.visible=planOn&&(all||walk||o.userData.planFloor<=planF)&&(o.userData.wh?.role!=='lintel'||!!o.userData.lintOn)&&!(o.userData.aboveCut&&o.userData.planFloor===planF&&!walk&&!wallsFull&&!all)&&(!o.userData.chimSec||chim.visible); // presjeci dimnjaka po katovima slijede gumb Dimnjaci // odabrani kat i svi ispod; stube iznad presjeka samo u Rohbau/šetnji
   for(const f of facadeObjs)f.visible=!planOn;
   for(let i=0;i<groups.length;i++)groups[i].visible=i<5?(walk||i<=planF):(roofOn&&(walk||planF===4)); // i u Modelu/Imenima: odabrani kat i ispod // u šetnji se vidi strop (pod kata iznad) i kosi krov
   edgeVis();bAll.setAttribute('aria-pressed',roofVis());bAll.hidden=false;
@@ -3783,7 +3795,7 @@ function planCam(){const y=planF===4?ATTIC_Y:FLOORS[planF].y;camera.position.set
 pSeg.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;planF=+b.dataset.pf;planAll=false;applyLook();if(walk)startWalk(true)}); // kamera ostaje gdje je
 bC.onclick=()=>{chim.visible=!chim.visible;bC.setAttribute('aria-pressed',chim.visible);
   document.getElementById('vertRow').hidden=!chim.visible;applyLook()};
-// komunalije: dimnjaci zadano isključeni (Toni) – (od prizemlja do iznad krova, šire se s katovima); voda i struja – zasad samo gumbi
+// komunalije: dimnjaci zadano isključeni – (od prizemlja do iznad krova, šire se s katovima); voda i struja – zasad samo gumbi
 chim.visible=false;document.getElementById('vertRow').hidden=true; // zadano isključeni (Info → Dimnjaci)
 {const hint=document.querySelector('.hint'),h0=hint.textContent;let tm=0;
  const soon=n=>{hint.textContent=n+' – još nije dodano';hint.style.color='var(--ink)';clearTimeout(tm);tm=setTimeout(()=>{hint.textContent=h0;hint.style.color=''},2200)};
@@ -3796,7 +3808,7 @@ bP.onclick=()=>{planOn=!planOn;bP.setAttribute('aria-pressed',planOn);
 function streetView(){camera.position.set(-18,17,40);controls.target.set(0.4,9.5,-3.6);controls.update()}
 document.getElementById('bStreet').onclick=streetView;
 
-function resize(){if(ARS&&ARS.view){arCam();return}if(window.__vrOn){vrLayout();return}const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+function resize(){if(ARS&&ARS.xr)return;if(ARS&&ARS.view){arCam();return}if(window.__vrOn){vrLayout();return}const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(canvas.parentElement);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- visina zidova i šetnja ---------- */
@@ -4023,18 +4035,20 @@ $v('vrHost').onclick=()=>{$v('vrPanel').hidden=true;$v('obsDlg').hidden=false;ob
 let lastT=performance.now();
 function tick(){
   const now=performance.now(),dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
-  if(walk){if(VR.obs){obsFrame(dt);renderer.render(scene,camera);requestAnimationFrame(tick);return}
+  if(walk){if(ARS&&kDriving(now)){hostFollowK(dt);renderer.render(scene,camera);arSend(now);arRaf();return} // naočale vode šetnju
+    if(VR.obs){obsFrame(dt);renderer.render(scene,camera);arRaf();return}
     readPad();if(VR.on)vrOrient(dt);else if(GP.t)yaw-=GP.t*dt*1.6;
     const sp=cl1(mvK.f-mvK.b+GP.f)*1.4*dt,ss=cl1(mvK.r-mvK.l+GP.s)*1.2*dt;if(sp||ss)walkMove(-Math.sin(yaw)*sp+Math.cos(yaw)*ss,-Math.cos(yaw)*sp-Math.sin(yaw)*ss);camera.position.y+=(WALK.y+1.6-camera.position.y)*Math.min(1,dt*10);
     if(VR.on)vrRender();else{camera.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera)}
-    obsSend(now);hostSend(now);requestAnimationFrame(tick);return;}
+    obsSend(now);arSend(now);arRaf();return;}
   explode+= reduce?(explodeT-explode):(explodeT-explode)*0.12;
   groups.forEach((g,i)=>g.position.y=i*1.7*explode);
   // vertikale dimnjaka uvijek do vrha dimnjaka na krovu, i kad su katovi rašireni
   lightGrp.position.y=5*1.7*explode;gutGrp.position.y=5*1.7*explode;cornGrp.position.y=5*1.7*explode;cornGrp.visible=curMode()==='model'&&roofVis(); // gromobran i žljebovi idu s krovom
   for(const c of chimBars){const t=c.userData.top+5*1.7*explode;c.scale.y=t;c.position.y=t/2;c.userData.lab.position.y=t+0.6}
   if(namesOn)placeLabels();
-  if(ARS&&ARS.view)arFrame(dt);else controls.update();hostSend(now);renderer.render(scene,camera);requestAnimationFrame(tick);
+  if(ARS&&(ARS.view||ARS.xr))arFrame(dt);else if(ARS&&ARS.kart)kFollow(dt);else controls.update();
+  arSend(now);if(ARS&&ARS.kart&&VR.on)vrRender();else renderer.render(scene,camera);arRaf();
 }
 // v9.43: ime stana stoji na njegovom katu, na pročelju stana koje gleda prema kameri; ako stan s te strane nema pročelje, ime se skriva
 const lray=new THREE.Raycaster(),_o=new THREE.Vector3(),_d=new THREE.Vector3(),_b=new THREE.Box3(),_w=new THREE.Vector3();
@@ -4156,7 +4170,7 @@ function fromDATA(){const P=DATA.zgrada.postavke||{};S={...S,...P,pricuva:num(P.
   PRO=docs(DATA.proracun).sort((a,b)=>String(b.data().godina).localeCompare(String(a.data().godina)));
   KON=docs(DATA.kontakti);renderAll();if(typeof renderNotes==='function'&&DATA.biljeske)renderNotes();}
 function updSave(){const b=$('bSave');b.classList.toggle('dirty',dirty);b.textContent=dirty?'Spremi •':'Spremi';
-  $('dbStatus').textContent='Datoteka od '+dHR(DATA.meta.saved)+(dirty?' · ima nespremljenih izmjena':'');}
+  $('dbStatus').textContent='';}
 function changed(){fromDATA()} // AR: ništa se ne pamti
 db={doc(path){const [c,id]=path.split('/');return{
       set:async o=>{DATA[c]=DATA[c]||{};DATA[c][id]=o;changed()},
@@ -4170,7 +4184,7 @@ async function saveFile(){
   root.querySelectorAll('script:not([data-l54])').forEach(x=>x.remove()); // samo skripte aplikacije
   root.querySelector('#l54data').textContent=JSON.stringify(DATA).replace(/</g,'\\u003c');
   const html='<!doctype html>\n'+root.outerHTML;
-  const name='Ladučka 54 '+day+'.html', blob=new Blob([html],{type:'text/html'});
+  const name='Zgrada '+day+'.html', blob=new Blob([html],{type:'text/html'});
   try{
     const dl=await window.claude?.use?.('downloads')?.catch?.(()=>null);
     if(dl){await dl.save({filename:name,data:blob})}
@@ -4242,15 +4256,15 @@ function sheet(i,print){const S=NP[i],o=[];const W=print?'94mm':'100%',H=print?'
  const bk=i===4?683:864,fr=i===0?0:(i===4?75:-102);
  if(D.back)ln(-404.5+(i===4?16:0),Y(bk)-40,404.5,Y(bk)-40,D.back);
  if(D.side)ln(450,Y(864),450,Y(i===0?0:(i===3?-133:-102)),D.side,true);
- o.push(`<text x="-460" y="1030" font-size="40" font-weight="700" fill="#111">${S.t}</text><text x="-460" y="1062" font-size="24" fill="#555">Ladučka 54 · kota poda ${S.k} · M 1:100 · ↓ ulica</text>`);
+ o.push(`<text x="-460" y="1030" font-size="40" font-weight="700" fill="#111">${S.t}</text><text x="-460" y="1062" font-size="24" fill="#555">kota poda ${S.k} · M 1:100 · ↓ ulica</text>`);
  o.push('</svg>');return o.join('')}
 let npCur=0;const npShow=()=>{$('npSheet').innerHTML=sheet(npCur,false);document.querySelectorAll('#npSeg [data-np]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.np===npCur))};
 $('npSeg').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b){npCur=+b.dataset.np;npShow()}});
 $('dProj').addEventListener('toggle',()=>{if($('dProj').open)npShow()}); // v9.48: nacrti su u odjeljku Zgrada · iz projekta
 $('npDl').onclick=async()=>{
   const pages=NP.map((_,i)=>`<section class="pg">${sheet(i,true)}</section>`).join('');
-  const html=`<!doctype html><html lang="hr"><head><meta charset="utf-8"><title>Ladučka 54 – tlocrti M 1:100</title><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Helvetica,Arial,sans-serif}.pg{page-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270mm}.pg:last-child{page-break-after:auto}.nt{font-size:9pt;color:#666;margin-top:6mm;text-align:center}@media screen{body{background:#eee}.pg{background:#fff;width:210mm;margin:10px auto;box-shadow:0 1px 4px #0003}}</style></head><body>${pages}<p class="nt">Izrađeno iz modela aplikacije Ladučka 54 prema nacrtima za legalizaciju · mjerilo 1:100 (ispis bez prilagodbe veličine) · © 2026 Toni Lončar · CC BY-NC</p></body></html>`;
-  const now=new Date(),p2=n=>String(n).padStart(2,'0'),name=`Laducka 54 tlocrti ${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())}.html`,blob=new Blob([html],{type:'text/html'});
+  const html=`<!doctype html><html lang="hr"><head><meta charset="utf-8"><title>Tlocrti M 1:100</title><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Helvetica,Arial,sans-serif}.pg{page-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270mm}.pg:last-child{page-break-after:auto}.nt{font-size:9pt;color:#666;margin-top:6mm;text-align:center}@media screen{body{background:#eee}.pg{background:#fff;width:210mm;margin:10px auto;box-shadow:0 1px 4px #0003}}</style></head><body>${pages}<p class="nt">Izrađeno iz 3D modela zgrade · mjerilo 1:100 (ispis bez prilagodbe veličine) · © 2026 Toni Lončar · CC BY-NC</p></body></html>`;
+  const now=new Date(),p2=n=>String(n).padStart(2,'0'),name=`Zgrada tlocrti ${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())}.html`,blob=new Blob([html],{type:'text/html'});
   try{const dl=await window.claude?.use?.('downloads')?.catch?.(()=>null);
     if(dl)await dl.save({filename:name,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}}catch(e){}
 };
@@ -4261,47 +4275,61 @@ document.getElementById('infoBtn').onclick=()=>dlg.showModal();
 document.getElementById('infoX').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-/* ---------- AR v1.0: upravljač šalje stanje, promatrač gleda zgradu na znaku (ArUco 36h12 #5, crni kvadrat 18 cm) ---------- */
-var ARS={view:false,host:false,peer:null,conns:[],conn:null,code:'',last:0,lastMsg:'',lastFull:0,
-  root:null,fig:null,vid:null,cnv:null,ctx:null,det:null,fv:0,
+/* ---------- Zgrada · AR: upravljač · promatrač sa znakom (ArUco 36h12 #5, 18 cm) · promatrač bez znaka (WebXR, Android) · kartonske naočale ---------- */
+var ARS={view:false,xr:false,kart:false,host:false,peer:null,conns:[],conn:null,code:'',last:0,lastMsg:'',lastFull:0,
+  root:null,fig:null,ret:null,vid:null,cnv:null,ctx:null,det:null,fv:0,hts:null,placed:false,
   pos:new THREE.Vector3(),q:new THREE.Quaternion(),have:false,seen:0,
-  yaw:0.4,yawT:0.4,k:0.02,kT:0.02,st:null,walkFig:null};
-const AR_ID=5,AR_SIZE=0.18,AR_FOV=64; // znak #5, 18 cm; procjena kuta kamere po duljoj stranici slike
+  yaw:0.4,yawT:0.4,k:0.02,kT:0.02,st:null,wj:0,jumpT:0,kPose:null,kPT:0,kwj:-1,kRef:null,kTp:null,kTq:null};
+const AR_ID=5,AR_SIZE=0.18,AR_FOV=64,AR_PFX='tl-zgar-';
 const arEl=id=>document.getElementById(id);
 const arStage=document.querySelector('.stage');
 function arSay(t){arEl('arMsg').textContent=t||''}
-// figurica (vidi je samo promatrač dok upravljač šeće)
+function arRaf(){if(!(ARS&&ARS.xr))requestAnimationFrame(tick)}
+// figurica (promatrači je vide dok netko šeće)
 {const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xc2412d,roughness:0.6});
  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.24,1.15,16),m);body.position.y=0.62;g.add(body);
  const head=new THREE.Mesh(new THREE.SphereGeometry(0.2,16,12),m);head.position.y=1.48;g.add(head);
  const nose=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.32,10),new THREE.MeshStandardMaterial({color:0x1f2326}));nose.rotation.x=-Math.PI/2;nose.position.set(0,1.48,-0.28);g.add(nose);
  g.visible=false;scene.add(g);ARS.fig=g;}
 
-/* ---- upravljač ---- */
+/* ================= upravljač ================= */
 function arState(){const s={m:curMode(),f:planF,r:roofOn,e:explodeT,sel:selected||null,ch:chim.visible,gu:gutGrp.visible,li:lightGrp.visible,ne:neighGrp.visible,
-  az:+controls.getAzimuthalAngle().toFixed(3),d:+camera.position.distanceTo(controls.target).toFixed(2)};
+  az:+controls.getAzimuthalAngle().toFixed(3),d:+camera.position.distanceTo(controls.target).toFixed(2),wj:ARS.wj};
   if(walk){s.d=ARS.dWalk||48;s.az=ARS.azWalk??s.az;s.w=[+camera.position.x.toFixed(2),+WALK.y.toFixed(2),+camera.position.z.toFixed(2),+yaw.toFixed(2)]}
-  else{ARS.dWalk=s.d;ARS.azWalk=s.az}
+  else{ARS.dWalk=s.d;ARS.azWalk=s.az;const p=camera.position,q=camera.quaternion;s.cp=[+p.x.toFixed(2),+p.y.toFixed(2),+p.z.toFixed(2)];s.cq=[q.x,q.y,q.z,q.w].map(v=>+v.toFixed(4))}
   return s}
-function hostSend(now){if(!ARS||!ARS.host||!ARS.conns.length||now-ARS.last<80)return;ARS.last=now;
+function arSend(now){if(!ARS)return;
+  if(ARS.kart&&walk&&ARS.conn&&ARS.conn.open&&now-ARS.last>=50){ARS.last=now; // naočale javljaju upravljaču gdje hodaju
+    try{ARS.conn.send(JSON.stringify({k:[+camera.position.x.toFixed(3),+WALK.y.toFixed(3),+camera.position.z.toFixed(3),+yaw.toFixed(3),+pitch.toFixed(3)]}))}catch(e){}return}
+  if(!ARS.host||!ARS.conns.length||now-ARS.last<80)return;ARS.last=now;
   const j=JSON.stringify(arState());if(j===ARS.lastMsg&&now-ARS.lastFull<1000)return;ARS.lastMsg=j;ARS.lastFull=now;
   for(const c of ARS.conns)if(c.open)try{c.send(j)}catch(e){}}
-function arHostN(){const n=ARS.conns.filter(c=>c.open).length;arEl('arHostN').textContent=n?('promatrača: '+n):'čekam promatrača'}
+function arHostN(){const o=ARS.conns.filter(c=>c.open),k=o.filter(c=>c.role==='kart').length,a=o.length-k;
+  arEl('arHostN').textContent=o.length?[a?('AR: '+a):'',k?('naočale: '+k):''].filter(Boolean).join(' · '):'čekam'}
+function kDriving(now){return ARS.host&&walk&&ARS.kPose&&now-ARS.kPT<1500&&now-ARS.jumpT>700}
+function hostFollowK(dt){const k=ARS.kPose,a=Math.min(1,dt*12);
+  camera.position.x+=(k[0]-camera.position.x)*a;camera.position.z+=(k[2]-camera.position.z)*a;WALK.y=k[1];camera.position.y+=(k[1]+1.6-camera.position.y)*a;
+  yaw=k[3];pitch=k[4];camera.rotation.set(pitch,yaw,0,'YXZ');const nf=walkFloor(WALK.y);if(nf!==planF){planF=nf;applyLook()}}
 async function arHost(){arSay('Spajam se…');try{await loadPeer()}catch(e){arSay('Veza nije moguća: preglednik je blokirao alat za povezivanje.');return}
-  const tryId=()=>{ARS.code=String(1000+Math.floor(Math.random()*9000));const p=new Peer('tl-l54ar-'+ARS.code);ARS.peer=p;
+  const tryId=()=>{ARS.code=String(1000+Math.floor(Math.random()*9000));const p=new Peer(AR_PFX+ARS.code);ARS.peer=p;
     p.on('open',()=>{ARS.host=true;arEl('arStart').hidden=true;arEl('arHost').hidden=false;arEl('arHostCode').textContent=ARS.code;arHostN()});
-    p.on('connection',c=>{ARS.conns.push(c);c.on('open',()=>{arHostN();ARS.lastMsg='';ARS.last=0;hostSend(performance.now())});
+    p.on('connection',c=>{ARS.conns.push(c);c.on('open',()=>{arHostN();ARS.lastMsg='';ARS.last=0;arSend(performance.now())});
+      c.on('data',d=>{try{const o=typeof d==='string'?JSON.parse(d):d;if(o.hi){c.role=o.hi;arHostN()}if(o.k){ARS.kPose=o.k;ARS.kPT=performance.now()}}catch(e){}});
       c.on('close',()=>{ARS.conns=ARS.conns.filter(x=>x!==c);arHostN()})});
     p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
     p.on('error',e=>{if(e.type==='unavailable-id'){p.destroy();tryId()}else arSay('Greška veze ('+e.type+'). Provjeri internet.')})};
   tryId()}
 arEl('arBtnHost').onclick=arHost;
 arEl('arHostX').onclick=()=>{try{ARS.peer&&ARS.peer.destroy()}catch(e){}ARS.peer=null;ARS.conns=[];ARS.host=false;arEl('arHost').hidden=true;arEl('arStart').hidden=false;arSay('')};
+arEl('arBtnPlain').onclick=()=>{arEl('arStart').hidden=true};
+// skok na kat tijekom šetnje: naočale se premjeste zajedno s upravljačem
+pSeg.addEventListener('click',e=>{if(walk&&e.target.closest('[data-pf]')){ARS.wj++;ARS.jumpT=performance.now();ARS.lastMsg=''}});
+setInterval(()=>arSend(performance.now()),250); // i kad se crtanje uspori
 
-/* ---- promatrač ---- */
-function arApply(s){if(!s)return;ARS.st=s;
-  const wk=!!s.w,m=wk?'plan':s.m;
-  if(m!==curMode())setMode(m==='walk'?'plan':m);
+/* ================= zajedničko za promatrače ================= */
+function arLook(s,obs){ // način, katovi, krov, slojevi i odabrani stan
+  const wk=s.m==='walk',m=wk?'plan':s.m;
+  if(m!==curMode())setMode(m);
   const roof=wk?false:!!s.r;let ch=false;
   if(planF!==s.f){planF=s.f;ch=true}if(roofOn!==roof){roofOn=roof;ch=true}
   if(chim.visible!==s.ch){chim.visible=s.ch;ch=true}
@@ -4309,8 +4337,34 @@ function arApply(s){if(!s)return;ARS.st=s;
   if(ch)applyLook();
   explodeT=wk?0:s.e;
   if((s.sel||null)!==selected)select(s.sel||null);
-  ARS.yawT=-s.az;ARS.kT=Math.max(0.008,Math.min(0.12,0.02*48/Math.max(1,s.d)));
-  const F=ARS.fig;F.visible=wk;if(wk){F.position.set(s.w[0],s.w[1],s.w[2]);F.rotation.y=s.w[3]}}
+  if(obs){ARS.yawT=-s.az;ARS.kT=Math.max(0.008,Math.min(0.12,0.02*48/Math.max(1,s.d)));
+    const F=ARS.fig;F.visible=wk;if(wk){F.position.set(s.w[0],s.w[1],s.w[2]);F.rotation.y=s.w[3]}}}
+function arApply(s){if(!s)return;ARS.st=s;if(ARS.kart)kApply(s);else arLook(s,true)}
+function arConnect(code,role,onOpen){
+  arSay('Tražim upravljača '+code+'…');
+  return loadPeer().then(()=>{const p=new Peer();ARS.peer=p;
+    p.on('open',()=>{const c=p.connect(AR_PFX+code,{reliable:true});ARS.conn=c;
+      c.on('open',()=>{try{c.send(JSON.stringify({hi:role}))}catch(e){}onOpen()});
+      c.on('data',d=>{try{arApply(typeof d==='string'?JSON.parse(d):d)}catch(e){}});
+      c.on('close',()=>{const t='Veza s upravljačem je prekinuta';if(ARS.view)arEl('arSt').textContent=t;else if(ARS.xr)arEl('xrSt').textContent=t;else if(ARS.kart)vrMsg(t,4000)})});
+    p.on('error',e=>{const t=e.type==='peer-unavailable'?'Nema upravljača sa šifrom '+code+'. Provjeri šifru.':'Greška veze ('+e.type+').';arSay(t);if(ARS.xr)arEl('xrSt').textContent=t;if(ARS.kart)vrMsg(t,5000)})},
+  ()=>arSay('Veza nije moguća: preglednik je blokirao alat za povezivanje.'))}
+const arCode=()=>{const c=String(arEl('arCode').value||'').replace(/\D/g,'');if(c&&c.length!==4){arSay('Šifra ima 4 znamenke (ili ostavi prazno za probu).');return false}return c};
+function arPrep(){ // sve osim svjetala ide u korijen koji stoji na stolu
+  if(walk)stopWalk();
+  if(!ARS.root){const r=new THREE.Group();r.matrixAutoUpdate=false;for(const k of [...scene.children])if(!k.isLight&&k!==ARS.ret)r.add(k);scene.add(r);ARS.root=r}
+  ground.visible=street.visible=back.visible=false;ARS.root.visible=false;ARS.have=false;controls.enabled=false;
+  renderer.setClearColor(0x000000,0);scene.background=null;arEl('arStart').hidden=true;
+  try{navigator.wakeLock?.request('screen').then(w=>ARS.wl=w).catch(()=>{})}catch(e){}}
+const _am=new THREE.Matrix4(),_ap=new THREE.Vector3(),_aq=new THREE.Quaternion(),_as=new THREE.Vector3(),_ay=new THREE.Matrix4(),_ak=new THREE.Matrix4(),_ac=new THREE.Matrix4(),_up=new THREE.Vector3(0,1,0);
+function arPlace(dt){ // zgrada na sidru: okret i uvećanje slijede upravljača
+  let dy=ARS.yawT-ARS.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const a=Math.min(1,dt*8);ARS.yaw+=dy*a;ARS.k+=(ARS.kT-ARS.k)*a;
+  _ac.compose(ARS.pos,ARS.q,_as.set(1,1,1));_ay.makeRotationY(ARS.yaw);_ak.makeScale(ARS.k,ARS.k,ARS.k);
+  _am.makeTranslation(-0.4,0.62,3.6); // sredina tlocrta na sredinu sidra, tlo na stol
+  ARS.root.matrix.copy(_ac).multiply(_ay).multiply(_ak).multiply(_am);ARS.root.matrixWorldNeedsUpdate=true}
+function arFrame(dt){if(ARS.xr)xrFrame(dt);else mkFrame(dt)}
+
+/* ================= promatrač sa znakom ================= */
 async function arCamera(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Ovaj preglednik ne daje kameru (treba https adresa).');
   const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
@@ -4318,47 +4372,24 @@ async function arCamera(){
   v.srcObject=st;await v.play();ARS.vid=v;
   if(!ARS.cnv){ARS.cnv=document.createElement('canvas');ARS.ctx=ARS.cnv.getContext('2d',{willReadFrequently:true})}
   if(!ARS.det)ARS.det=new window.AR.Detector({dictionaryName:'ARUCO_MIP_36h12'});}
-function arEnter(label){
-  if(walk)stopWalk();
-  // sve osim svjetala ide u korijen koji sjedi na znaku
-  if(!ARS.root){const r=new THREE.Group();r.matrixAutoUpdate=false;for(const k of [...scene.children])if(!k.isLight)r.add(k);scene.add(r);ARS.root=r}
-  ground.visible=street.visible=back.visible=false;ARS.root.visible=false;ARS.have=false;
-  controls.enabled=false;camera.position.set(0,0,0);camera.quaternion.identity();camera.near=0.01;camera.far=50;
-  renderer.setClearColor(0x000000,0);scene.background=null;
+function mkEnter(label){
+  arPrep();camera.position.set(0,0,0);camera.quaternion.identity();camera.near=0.01;camera.far=50;
   arStage.classList.add('ar');
   if(!arEl('arTop')){const t=document.createElement('div');t.id='arTop';t.innerHTML='<span id="arLab"></span><button class="t" id="arExit">✕ Izađi</button>';arStage.appendChild(t);
-    const s=document.createElement('div');s.id='arSt';arStage.appendChild(s);arEl('arExit').onclick=arExit}
-  arEl('arLab').textContent=label;arEl('arSt').textContent='Usmjeri kameru na znak';arEl('arStart').hidden=true;
+    const s=document.createElement('div');s.id='arSt';arStage.appendChild(s);arEl('arExit').onclick=()=>location.reload()}
+  arEl('arLab').textContent=label;arEl('arSt').textContent='Usmjeri kameru na znak';
   ARS.view=true;try{arStage.requestFullscreen?.().catch(()=>{})}catch(e){}
-  try{navigator.wakeLock?.request('screen').then(w=>ARS.wl=w).catch(()=>{})}catch(e){}
   setTimeout(resize,60)}
-function arExit(){ARS.view=false;arStage.classList.remove('ar');
-  try{ARS.vid&&ARS.vid.srcObject&&ARS.vid.srcObject.getTracks().forEach(t=>t.stop())}catch(e){}
-  try{ARS.peer&&ARS.peer.destroy()}catch(e){}ARS.peer=null;ARS.conn=null;try{ARS.wl&&ARS.wl.release()}catch(e){}
-  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
-  location.reload()} // čisto vraćanje na početak
-async function arJoin(code){
-  if(code!==null){code=String(code||'').replace(/\D/g,'');if(code.length!==4){arSay('Šifra ima 4 znamenke.');return}}
+arEl('arBtnMark').onclick=async()=>{const code=arCode();if(code===false)return;
   arSay('Pokrećem kameru…');
   try{await arCamera()}catch(e){arSay((e&&e.name==='NotAllowedError')?'Kamera nije dopuštena. Dopusti kameru u pregledniku i probaj opet.':'Kamera se ne može pokrenuti. '+(e&&e.message?e.message:''));return}
-  if(code===null){arEnter('Proba bez upravljača');return}
-  arSay('Tražim upravljača '+code+'…');
-  try{await loadPeer()}catch(e){arSay('Veza nije moguća: preglednik je blokirao alat za povezivanje.');return}
-  const p=new Peer();ARS.peer=p;
-  p.on('open',()=>{const c=p.connect('tl-l54ar-'+code,{reliable:true});ARS.conn=c;
-    c.on('open',()=>{arEnter('👁 Upravljač '+code)});
-    c.on('data',d=>{try{arApply(typeof d==='string'?JSON.parse(d):d)}catch(e){}});
-    c.on('close',()=>{if(ARS.view)arEl('arSt').textContent='Veza s upravljačem je prekinuta – zgrada stoji kako je bila'})});
-  p.on('error',e=>{if(e.type==='peer-unavailable')arSay('Nema upravljača sa šifrom '+code+'. Provjeri šifru.');else arSay('Greška veze ('+e.type+').')})}
-arEl('arBtnJoin').onclick=()=>arJoin(arEl('arCode').value);
-arEl('arCode').addEventListener('keydown',e=>{if(e.key==='Enter')arJoin(e.target.value)});
-arEl('arBtnSolo').onclick=()=>arJoin(null);
-
-// projekcija kamere: video je razvučen preko ekrana (cover), pa je žarišna duljina = video × faktor
+  if(!code){mkEnter('Proba bez upravljača');return}
+  arConnect(code,'obs',()=>mkEnter('👁 Upravljač '+code))};
+// projekcija kamere: video razvučen preko ekrana (cover)
 function arCam(){const v=ARS.vid;if(!v||!v.videoWidth)return;const r=arStage.getBoundingClientRect(),W=r.width,H=r.height,vw=v.videoWidth,vh=v.videoHeight;
   ARS.fv=(Math.max(vw,vh)/2)/Math.tan(AR_FOV*Math.PI/360);const sc=Math.max(W/vw,H/vh),fs=ARS.fv*sc;
   renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=2*Math.atan(H/2/fs)*180/Math.PI;camera.updateProjectionMatrix()}
-// poza znaka iz 4 kuta (homografija); OpenCV konvencija x desno, y dolje, z naprijed
+// poza znaka iz 4 kuta (homografija); x desno, y dolje, z naprijed
 function arSolve8(A,b){const n=8;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
   if(Math.abs(A[i][i])<1e-12)return null;for(let r=0;r<n;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}return b.map((v,i)=>v/A[i][i])}
 function arPose(img,s,f,cx,cy){const h=s/2,obj=[[-h,-h],[h,-h],[h,h],[-h,h]],A=[],b=[];
@@ -4369,7 +4400,6 @@ function arPose(img,s,f,cx,cy){const h=s/2,obj=[[-h,-h],[h,-h],[h,h],[-h,h]],A=[
   const p=un(c),q=un([d[1]*c[2]-d[2]*c[1],d[2]*c[0]-d[0]*c[2],d[0]*c[1]-d[1]*c[0]]);
   r1=un([p[0]-q[0],p[1]-q[1],p[2]-q[2]]);r2=un([p[0]+q[0],p[1]+q[1],p[2]+q[2]]);
   const r3=[r1[1]*r2[2]-r1[2]*r2[1],r1[2]*r2[0]-r1[0]*r2[2],r1[0]*r2[1]-r1[1]*r2[0]];return{r1,r2,r3,t}}
-const _am=new THREE.Matrix4(),_ap=new THREE.Vector3(),_aq=new THREE.Quaternion(),_as=new THREE.Vector3(),_ay=new THREE.Matrix4(),_ak=new THREE.Matrix4(),_ac=new THREE.Matrix4();
 let arDetT=0;
 function arDetect(now){const v=ARS.vid;if(!v||!v.videoWidth||now-arDetT<30)return;arDetT=now;
   const vw=v.videoWidth,vh=v.videoHeight,ds=Math.min(1,640/Math.max(vw,vh)),w=Math.round(vw*ds),h=Math.round(vh*ds);
@@ -4377,30 +4407,90 @@ function arDetect(now){const v=ARS.vid;if(!v||!v.videoWidth||now-arDetT<30)retur
   ARS.ctx.drawImage(v,0,0,w,h);let ms;try{ms=ARS.det.detect(ARS.ctx.getImageData(0,0,w,h))}catch(e){return}
   const m=ms.find(x=>x.id===AR_ID);if(!m)return;
   const P=arPose(m.corners,AR_SIZE,ARS.fv*ds,w/2,h/2);if(!P)return;
-  // znak → three.js kamera (y gore, z prema gledatelju); zgrada: x = desno na papiru, gore = iz papira, z = prema donjem rubu papira
+  // znak → three.js (y gore, z prema gledatelju); zgrada: x desno na papiru, gore iz papira, z prema donjem rubu papira (ulica)
   const F=v=>[v[0],-v[1],-v[2]],c0=F(P.r1),c1=F(P.r3).map(x=>-x),c2=F(P.r2),t=F(P.t);
   _am.set(c0[0],c1[0],c2[0],t[0], c0[1],c1[1],c2[1],t[1], c0[2],c1[2],c2[2],t[2], 0,0,0,1);_am.decompose(_ap,_aq,_as);
   if(!ARS.have||_ap.distanceTo(ARS.pos)>0.15){ARS.pos.copy(_ap);ARS.q.copy(_aq);ARS.have=true}else{ARS.pos.lerp(_ap,0.45);ARS.q.slerp(_aq,0.4)}
   ARS.seen=now}
-function arFrame(dt){const now=performance.now();arDetect(now);
+function mkFrame(dt){const now=performance.now();arDetect(now);
   const vis=ARS.have&&now-ARS.seen<700;ARS.root.visible=vis;
-  const st=arEl('arSt');if(st){const t=vis?(ARS.st&&ARS.st.w?'Upravljač šeće – figurica pokazuje gdje je':''):'Usmjeri kameru na znak';if(st.textContent!==t&&!/prekinuta/.test(st.textContent))st.textContent=t;st.hidden=!st.textContent}
-  if(!vis)return;
-  let dy=ARS.yawT-ARS.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const a=Math.min(1,dt*8);ARS.yaw+=dy*a;ARS.k+=(ARS.kT-ARS.k)*a;
-  _ac.compose(ARS.pos,ARS.q,_as.set(1,1,1));_ay.makeRotationY(ARS.yaw);_ak.makeScale(ARS.k,ARS.k,ARS.k);
-  _am.makeTranslation(-0.4,0.62,3.6); // sredina tlocrta na sredinu znaka, tlo na papir
-  ARS.root.matrix.copy(_ac).multiply(_ay).multiply(_ak).multiply(_am);ARS.root.matrixWorldNeedsUpdate=true}
+  const st=arEl('arSt');if(st&&!/prekinuta/.test(st.textContent)){const t=vis?(ARS.st&&ARS.st.w?'Netko šeće – figurica pokazuje gdje je':''):'Usmjeri kameru na znak';if(st.textContent!==t)st.textContent=t;st.hidden=!st.textContent}
+  if(vis)arPlace(dt)}
 addEventListener('resize',()=>{if(ARS.view)setTimeout(arCam,80)});
 
-/* ---- znak za ispis (A4) ---- */
+/* ================= promatrač bez znaka (WebXR, Android Chrome) ================= */
+{const r=new THREE.Mesh(new THREE.RingGeometry(0.07,0.09,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff}));
+ r.matrixAutoUpdate=false;r.visible=false;scene.add(r);ARS.ret=r;}
+for(const b of document.querySelectorAll('#xrUi .t'))b.addEventListener('beforexrselect',e=>e.preventDefault());
+arEl('arBtnXr').onclick=async()=>{const code=arCode();if(code===false)return;
+  let ok=false;try{ok=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar')}catch(e){}
+  if(!ok){arSay('Ovaj mobitel ili preglednik ne podržava AR bez znaka (treba Android, Chrome i Google Play usluge za AR). Koristi „Sa znakom”.');return}
+  const ui=arEl('xrUi');ui.hidden=false;let ses;
+  try{ses=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:ui}})}
+  catch(e){ui.hidden=true;arSay('AR se ne može pokrenuti ('+(e&&(e.message||e.name))+').');return}
+  arPrep();ARS.xr=true;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');
+  try{await renderer.xr.setSession(ses);const vs=await ses.requestReferenceSpace('viewer');ARS.hts=await ses.requestHitTestSource({space:vs})}catch(e){arSay('AR se ne može pokrenuti.');try{ses.end()}catch(x){}return}
+  ses.addEventListener('select',xrSelect);ses.addEventListener('end',()=>location.reload());
+  renderer.setAnimationLoop(()=>tick());
+  arEl('xrLab').textContent=code?'👁 Upravljač '+code:'Proba bez upravljača';arEl('xrSt').textContent='Polako pomiči mobitel iznad stola dok se ne pojavi krug, pa dodirni ekran';
+  if(code)arConnect(code,'obs',()=>{arEl('xrLab').textContent='👁 Upravljač '+code})};
+arEl('xrExit').onclick=()=>{try{renderer.xr.getSession()?.end()}catch(e){location.reload()}};
+arEl('xrMove').onclick=()=>{ARS.placed=false;ARS.root.visible=false;arEl('xrMove').hidden=true;arEl('xrSt').textContent='Dodirni ekran gdje želiš zgradu'};
+function xrSelect(){if(ARS.placed||!ARS.ret.visible)return;
+  _ap.setFromMatrixPosition(ARS.ret.matrix);const c=renderer.xr.getCamera();c.getWorldPosition(_as);
+  ARS.q.setFromAxisAngle(_up,Math.atan2(_as.x-_ap.x,_as.z-_ap.z)); // ulica okrenuta prema tebi
+  ARS.pos.copy(_ap);_as.set(1,1,1);ARS.placed=true;ARS.ret.visible=false;arEl('xrMove').hidden=false;arEl('xrSt').textContent=''}
+function xrFrame(dt){const fr=renderer.xr.getFrame();
+  if(!ARS.placed){ARS.root.visible=false;if(fr&&ARS.hts){const res=fr.getHitTestResults(ARS.hts);
+      if(res.length){const p=res[0].getPose(renderer.xr.getReferenceSpace());if(p){ARS.ret.visible=true;ARS.ret.matrix.fromArray(p.transform.matrix)}}else ARS.ret.visible=false}
+    return}
+  ARS.root.visible=true;arPlace(dt);
+  const st=arEl('xrSt'),t=ARS.st&&ARS.st.w?'Netko šeće – figurica pokazuje gdje je':'';if(!/prekinuta|Nema|Greška/.test(st.textContent)&&st.textContent!==t)st.textContent=t;st.hidden=!st.textContent}
+
+/* ================= kartonske naočale ================= */
+function kVrOn(){if(!vrStage.classList.contains('full'))$v('bFull').click();
+  try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  VR.on=true;window.__vrOn=true;VR.yawOff=null;vrStage.classList.add('vr');vrLayout();setTimeout(vrLayout,400);setTimeout(vrLayout,1200);controls.enabled=false}
+function kApply(s){
+  if(s.m==='walk'){
+    if(!walk){setMode('walk');kVrOn();ARS.kwj=-1;vrMsg('Šetnja – hodaj joystickom',3000)}
+    if(s.wj!==ARS.kwj){ARS.kwj=s.wj;camera.position.set(s.w[0],s.w[1]+1.6,s.w[2]);WALK.y=s.w[1];yaw=s.w[3];VR.yawOff=null;const nf=walkFloor(WALK.y);if(nf!==planF){planF=nf;applyLook()}}
+    return}
+  if(walk){stopWalk();kVrOn();ARS.kRef=null}
+  arLook(s,false);controls.enabled=false;
+  if(s.cp){ARS.kTp=ARS.kTp||new THREE.Vector3();ARS.kTq=ARS.kTq||new THREE.Quaternion();ARS.kTq.fromArray(s.cq);
+    // naočale imaju širi kut od upravljača (35°): primakni se središtu da zgrada bude jednako velika
+    const f=_kf.set(0,0,-1).applyQuaternion(ARS.kTq),r=Math.tan(35*Math.PI/360)/Math.tan(VR.set.fov*Math.PI/360);
+    ARS.kTp.fromArray(s.cp).addScaledVector(f,s.d*(1-r))}}
+const _kf=new THREE.Vector3();
+const _kq=new THREE.Quaternion(),_kd=new THREE.Quaternion();
+function kFollow(dt){ // vidiš što pokazuje upravljač; glavom gledaš malo okolo
+  readPad();if(VR.yawOff===0){ARS.kRef=null;VR.yawOff=null;vrMsg('Pogled poravnat')}
+  if(!ARS.kTp){ARS.kTp=camera.position.clone();ARS.kTq=camera.quaternion.clone()}
+  const a=Math.min(1,dt*10);camera.position.lerp(ARS.kTp,a);
+  const dq=devQuat(_kq);if(dq){if(!ARS.kRef)ARS.kRef=dq.clone().invert();_kd.copy(ARS.kRef).multiply(dq)}else _kd.identity();
+  _kq.copy(ARS.kTq).multiply(_kd);camera.quaternion.slerp(_kq,a)}
+arEl('arBtnKart').onclick=()=>{const code=arCode();if(code===false)return;
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
+  arEl('arStart').hidden=true;ARS.kart=true;camera.fov=80;camera.updateProjectionMatrix();kVrOn();
+  $v('vrExit').onclick=()=>location.reload();$v('vrExit').textContent='Izađi iz naočala';
+  if(!code){vrMsg('Proba bez upravljača · ⚙ dolje = postavke',3500);return}
+  vrMsg('Spajam se na upravljača '+code+'…',4000);
+  arConnect(code,'kart',()=>vrMsg('Spojeno – gledaš što pokazuje upravljač',3000))};
+
+/* ================= znak: ispis i prikaz na ekranu ================= */
+const arMarkSvg=()=>new window.AR.Dictionary('ARUCO_MIP_36h12').generateSVG(AR_ID);
 arEl('arBtnPrint').onclick=async()=>{
-  const s2=new window.AR.Dictionary('ARUCO_MIP_36h12').generateSVG(AR_ID).replace('<svg ','<svg width="198mm" height="198mm" ').replace('viewBox="0 0 10 10"','viewBox="0.6 0.6 8.8 8.8"'); // crni kvadrat = 8 od 8,8 jedinica → 18 cm
-  const html='<!doctype html><html lang="hr"><head><meta charset="utf-8"><title>Ladučka 54 AR – znak</title><style>@page{size:A4;margin:0}body{margin:0;font-family:Helvetica,Arial,sans-serif}.pg{width:210mm;height:296mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm}svg{display:block}p{margin:0;font-size:10pt;color:#555;text-align:center}@media screen{body{background:#ddd}.pg{background:#fff;margin:10px auto}}</style></head><body><div class="pg"><p>↑ stražnja strana zgrade</p>'+s2+'<p>↓ ulica – stani s ove strane · crni kvadrat mora biti točno 18 cm (ispis 100 %, bez „prilagodi stranici”)</p><p style="font-size:8pt">Ladučka 54 · AR · znak ArUco 36h12 #5 · © 2026 Toni Lončar · CC BY-NC</p></div></body></html>';
-  const name='Laducka 54 AR znak.html',blob=new Blob([html],{type:'text/html'});
+  const s2=arMarkSvg().replace('<svg ','<svg width="198mm" height="198mm" ').replace('viewBox="0 0 10 10"','viewBox="0.6 0.6 8.8 8.8"'); // crni kvadrat = 8 od 8,8 jedinica → 18 cm
+  const html='<!doctype html><html lang="hr"><head><meta charset="utf-8"><title>Zgrada AR – znak</title><style>@page{size:A4;margin:0}body{margin:0;font-family:Helvetica,Arial,sans-serif}.pg{width:210mm;height:296mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm}svg{display:block}p{margin:0;font-size:10pt;color:#555;text-align:center}@media screen{body{background:#ddd}.pg{background:#fff;margin:10px auto}}</style></head><body><div class="pg"><p>↑ stražnja strana zgrade</p>'+s2+'<p>↓ ulica – stani s ove strane · crni kvadrat mora biti točno 18 cm (ispis 100 %, bez „prilagodi stranici”)</p><p style="font-size:8pt">Zgrada · AR · znak ArUco 36h12 #5 · © 2026 Toni Lončar · CC BY-NC</p></div></body></html>';
+  const name='Zgrada AR znak.html',blob=new Blob([html],{type:'text/html'});
   try{const dl=await window.claude?.use?.('downloads')?.catch?.(()=>null);
     if(dl)await dl.save({filename:name,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}}catch(e){}};
-arEl('arBtnPlain').onclick=()=>{arEl('arStart').hidden=true};
-setInterval(()=>hostSend(performance.now()),250); // i kad se crtanje uspori
+arEl('arBtnScreen').onclick=()=>{const d=document.createElement('div');d.className='mkScr';
+  d.innerHTML='<div>↑ stražnja strana</div>'+arMarkSvg()+'<div>↓ ulica · položi ekran na stol · dodirni za izlaz</div>';document.body.appendChild(d);
+  let wl=null;try{navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}
+  try{d.requestFullscreen?.().catch(()=>{})}catch(e){}
+  d.onclick=()=>{try{wl&&wl.release()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}d.remove()}};
 
 </script>
 <script data-l54>window.__L54DOC=document.documentElement.cloneNode(true);</script>
