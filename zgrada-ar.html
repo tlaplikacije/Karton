@@ -370,7 +370,7 @@ header{align-items:center}
 <dialog id="info">
   <button class="x" id="infoX" aria-label="Zatvori">✕</button>
   <h3>Zgrada · AR</h3>
-  <p>Verzija 1.2 · 08. 12. 2026.</p>
+  <p>Verzija 1.3 · 08. 12. 2026.</p>
   <p>Autor: Toni Lončar</p>
   <p>Kontakt: TLaplikacije@gmail.com</p>
   <p>© 2026 Toni Lončar · CC BY-NC</p>
@@ -4465,11 +4465,15 @@ function kApply(s){
 const _kf=new THREE.Vector3();
 const _kq=new THREE.Quaternion(),_kd=new THREE.Quaternion();
 function kFollow(dt){ // vidiš što pokazuje upravljač; glavom gledaš malo okolo
-  readPad();if(VR.yawOff===0){ARS.kRef=null;VR.yawOff=null;vrMsg('Pogled poravnat')}
+  readPad();if(VR.yawOff===0){ARS.kRef=null;VR.yawOff=null;vrMsg('Pogled poravnat')}if(!ARS.kRefT)ARS.kRefT=performance.now();if(performance.now()-ARS.kRefT<1500)ARS.kRef=null; // prvih 1,5 s (dok se mobitel stavlja u naočale) pogled se stalno poravnava
   if(!ARS.kTp){ARS.kTp=camera.position.clone();ARS.kTq=camera.quaternion.clone()}
   const a=Math.min(1,dt*10);camera.position.lerp(ARS.kTp,a);
-  const dq=devQuat(_kq);if(dq){if(!ARS.kRef)ARS.kRef=dq.clone().invert();_kd.copy(ARS.kRef).multiply(dq)}else _kd.identity();
-  _kq.copy(ARS.kTq).multiply(_kd);camera.quaternion.slerp(_kq,a)}
+  // smjer upravljača + okret glave lijevo/desno od početka + nagib i naginjanje glave (uvijek prema stvarnom horizontu)
+  _ke.setFromQuaternion(ARS.kTq,'YXZ');let y=_ke.y,x=_ke.x,z=0;
+  const dq=devQuat(_kq);if(dq){_kh.setFromQuaternion(dq,'YXZ');if(ARS.kRef===null||ARS.kRef===undefined)ARS.kRef=_kh.y;y+=_kh.y-ARS.kRef;x=Math.max(-1.4,Math.min(1.4,x+_kh.x))} // bez valjanja: slika uvijek uspravna
+  _ke.set(x,y,z,'YXZ');_kq.setFromEuler(_ke);camera.quaternion.slerp(_kq,a)}
+const _ke=new THREE.Euler(),_kh=new THREE.Euler();
+addEventListener('orientationchange',()=>{ARS.kRef=null});screen.orientation?.addEventListener?.('change',()=>{ARS.kRef=null});
 arEl('arBtnKart').onclick=()=>{const code=arCode();if(code===false)return;
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
   arEl('arStart').hidden=true;ARS.kart=true;camera.fov=80;camera.updateProjectionMatrix();kVrOn();
