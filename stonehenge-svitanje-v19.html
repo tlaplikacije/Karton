@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19.2</title>
+<title>Stonehenge · Svitanje v19.3</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -109,8 +109,9 @@ details p{margin:0 0 12px}
  </details>
  <details open><summary>Prikaz</summary>
   <label class="chk"><input type="checkbox" id="grassOn"> Trava s vlatima oko tebe (zahtjevnije za mobitel)</label>
-  <p class="hint">Ako slika počne zapinjati, aplikacija sama uključi štednju: prvo isključi travu s vlatima, zatim pojednostavi sjene, smanji oštrinu i na kraju isključi sjene.</p>
+  <p class="hint">Ako slika počne zapinjati, aplikacija sama uključi štednju: prvo isključi travu s vlatima, zatim smanji oštrinu, pa pojednostavi sjene, a sjene isključi tek na kraju. Gumbom ispod vraćaš punu kvalitetu.</p>
   <p class="hint">Sada: <b id="qinfo" style="color:var(--sun)">Puna kvaliteta</b></p>
+  <button class="sbtn" id="qReset" style="margin:0 0 12px">Vrati punu kvalitetu</button>
  </details>
  <button class="sbtn" id="cfgReset">Vrati zadane postavke</button>
 </div></div>
@@ -175,7 +176,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19.2 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.3 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -760,19 +761,23 @@ $('tBack').onclick=e=>{e.stopPropagation();T=0;tCmd();};
 $('spCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')watch();});
 
 
-// ---------- v19: automatska štednja (ako slika zapinje, korak po korak smanjuje zahtjevnost)
-let QL=0,fpsAcc=0,fpsN=0,fpsT=0,fpsWarm=3;
-const QSTEP=['Puna kvaliteta','Štednja 1: bez trave s vlatima','Štednja 2: jednostavnije sjene','Štednja 3: manja oštrina slike','Štednja 4: bez sjena'];
+// ---------- v19.3: automatska štednja (ako slika stvarno zapinje, korak po korak smanjuje zahtjevnost; sjene se gase zadnje)
+let QL=0,fpsAcc=0,fpsN=0,fpsT=0,fpsWarm=4,fpsBad=0;
+const QSTEP=['Puna kvaliteta','Štednja 1: bez trave s vlatima','Štednja 2: manja oštrina slike','Štednja 3: jednostavnije sjene','Štednja 4: bez sjena'];
 function qualTxt(){const e=document.getElementById('qinfo');if(e)e.textContent=QSTEP[QL];}
-function stepDown(){if(QL>=4)return;QL++;
- if(QL===1){if(!(grassMesh&&grassMesh.visible)){stepDown();return;}setGrass(false);}
- if(QL===2){sunL.shadow.mapSize.set(1024,1024);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}}
- if(QL===3){renderer.setPixelRatio(1);RT.setSize(960,960);resize();}
- if(QL===4){renderer.shadowMap.enabled=false;sunL.castShadow=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});}
- qualTxt();note('Štednja uključena, slika ostaje glatka.',2200);}
-function qualTick(dt){if(!running)return;if(fpsWarm>0){fpsWarm-=dt;return;}
- fpsAcc+=dt;fpsN++;fpsT+=dt;if(fpsT<2.5)return;const avg=fpsAcc/fpsN;fpsAcc=0;fpsN=0;fpsT=0;
- if(avg>1/42){stepDown();fpsWarm=1.5;}}
+function setQL(L){QL=L;
+ if(L>=1)setGrass(false);else setGrass(!!CS.grass);
+ const pr=L>=2?1:Math.min(window.devicePixelRatio||1,1.6);if(renderer.getPixelRatio()!==pr){renderer.setPixelRatio(pr);resize();}
+ const rs=L>=2?960:1280;if(RT.width!==rs)RT.setSize(rs,rs);
+ const ms=L>=3?1024:2048;if(sunL.shadow.mapSize.x!==ms){sunL.shadow.mapSize.set(ms,ms);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}}
+ const sh=L<4;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;sunL.castShadow=sh;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});}
+ qualTxt();}
+function stepDown(){if(QL>=4)return;let L=QL+1;if(L===1&&!(grassMesh&&grassMesh.visible))L=2;setQL(L);note('Štednja uključena, slika ostaje glatka.',2200);}
+function qualTick(rdt){if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
+ if(rdt>0.25)return;   // pojedinačni zastoj (učitavanje, prebacivanje prozora) se ne broji
+ fpsAcc+=rdt;fpsN++;fpsT+=rdt;if(fpsT<3)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;fpsT=0;
+ if(fps<38){fpsBad++;if(fpsBad>=2){fpsBad=0;stepDown();fpsWarm=2;}}else fpsBad=0;}
+document.addEventListener('visibilitychange',()=>{fpsWarm=2;fpsAcc=fpsN=fpsT=0;fpsBad=0;});
 // ---------- prikaz
 let vr=false,running=false;
 function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -782,7 +787,7 @@ let padUi=0;
 function frame(now){requestAnimationFrame(frame);const rdt=(now-prev)/1000;const dt=Math.min(rdt,0.1);prev=now;poll();
  padUi-=dt;if(padUi<=0&&!$('cfg').hidden){padUi=0.2;$('padinfo').textContent=padTxt;}
  if(!running)return;
- grassTick();qualTick(Math.min(rdt,0.5));if(spect)spectFrame(dt);else{if(IN.t)dragYaw-=IN.t*dt*1.6;updateHead();gaze(dt);updateGame(dt);sendState(dt);}
+ grassTick();qualTick(rdt);if(spect)spectFrame(dt);else{if(IN.t)dragYaw-=IN.t*dt*1.6;updateHead();gaze(dt);updateGame(dt);sendState(dt);}
  scene.updateMatrixWorld();
  const w=window.innerWidth,h=window.innerHeight;
  if(vr){camera.updateMatrixWorld();renderVR();}
@@ -796,7 +801,7 @@ function begin(isVR){vr=isVR;$('start').hidden=true;$('sig').style.display='none
  startOri();
  if(vr){try{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}catch(e){}
   try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}
- fpsWarm=3;fpsAcc=fpsN=fpsT=0;running=true;
+ fpsWarm=4;fpsAcc=fpsN=fpsT=0;fpsBad=0;running=true;
  setTimeout(()=>{recenter();startBtn.visible=false;if(!gotOri)note('Žiroskop nije dostupan – pogled pomiči povlačenjem prsta. Za karton otvori aplikaciju preko linka u Chromeu.',6000);
   else note(vr?'Gledaj ravno naprijed – Heel Stone je ispred tebe.':'Okreći mobitel za pogled.',3000);},1200);}
 function end(){if(spect)stopSpect();running=false;vr=false;$('start').hidden=false;$('sig').style.display='';$('exit').hidden=true;$('gear').hidden=true;$('clock').hidden=true;closeMenu();$('vrline').hidden=true;
@@ -807,8 +812,9 @@ function syncS(){Object.keys(SL).forEach(k=>{$(k).value=S[k];$('v_'+k).textConte
 Object.keys(SL).forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;syncS();saveS();}));
 $('test').addEventListener('change',e=>{S.test=e.target.checked;saveS();});
 $('cfgReset').onclick=()=>{S=Object.assign({},DEF);CS=Object.assign({},CDEF);syncS();saveS();saveC();syncC();};
-function syncC(){['fly','walk'].forEach(k=>{$(k).value=CS[k];$('v_'+k).textContent='× '+(+CS[k]).toFixed(1).replace('.',',');});$('grassOn').checked=!!CS.grass;if(QL!==1||CS.grass)setGrass(!!CS.grass);}
+function syncC(){['fly','walk'].forEach(k=>{$(k).value=CS[k];$('v_'+k).textContent='× '+(+CS[k]).toFixed(1).replace('.',',');});$('grassOn').checked=!!CS.grass;setGrass(!!CS.grass&&QL<1);}
 ['fly','walk'].forEach(k=>$(k).addEventListener('input',e=>{CS[k]=+e.target.value;syncC();saveC();}));
+$('qReset').onclick=()=>{setQL(0);fpsWarm=3;fpsBad=0;note('Puna kvaliteta.',1500);};
 $('grassOn').addEventListener('change',e=>{CS.grass=e.target.checked?1:0;saveC();setGrass(!!CS.grass);});
 syncC();qualTxt();
 syncS();
