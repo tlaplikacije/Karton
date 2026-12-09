@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19.6</title>
+<title>Stonehenge · Svitanje v19.7</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -105,7 +105,7 @@ details p{margin:0 0 12px}
   <div id="padinfo" class="hint" style="font-family:monospace;white-space:pre-wrap;color:var(--ink)">Nije prepoznat.</div>
   <div class="srow"><label>Brzina leta <b id="v_fly"></b></label><input type="range" id="fly" min="0.5" max="3" step="0.1"></div>
   <div class="srow"><label>Brzina hoda <b id="v_walk"></b></label><input type="range" id="walk" min="0.5" max="2.5" step="0.1"></div>
-  <p class="hint">U letu stojiš na mjestu dok ne pomakneš palicu ili križić. Drži <b>A, B ili Y</b> u letu – super ubrzanje (×3). Gornja tipka X otvara izbornik.</p>
+  <p class="hint">U letu stojiš na mjestu dok ne pomakneš palicu ili križić. Drži <b>A, B ili Y</b> u letu za super ubrzanje (×3). Na tlu drži donju tipku <b>B</b> za brži hod. Samo gornja tipka <b>X</b> otvara izbornik.</p>
  </details>
  <details open><summary>Prikaz</summary>
   <label class="chk"><input type="checkbox" id="grassOn"> Trava s vlatima oko tebe (zahtjevnije za mobitel)</label>
@@ -137,7 +137,7 @@ details p{margin:0 0 12px}
     <li>Bez daljinskog: <b>drži prst na ekranu</b> (ili drži tipku kartona) – letiš naprijed dok ga držiš.</li>
     <li><b>Na ekranu, bez kartona:</b> pritisni i drži <b>ciljnik u sredini ekrana</b> i ideš naprijed, i u hodu i u letu. Ako dok držiš povučeš prst lijevo ili desno, skrećeš. Pustiš i staneš.</li>
     <li><b>Slijetanje:</b> spusti se do tla unutar nasipa. Oko 45. sekunde dobiješ upozorenje da se spustiš u krug prije svitanja.</li>
-    <li><b>Daljinski kontroler</b> (Bluetooth): križić gore naprijed, dolje natrag, lijevo i desno korak bočno; <b>L/R</b> okret; u letu drži <b>A, B ili Y</b> – super ubrzanje. Pustiš – staneš. <b>Gornja tipka X</b> – izbornik Ispočetka (uvijek).</li>
+    <li><b>Daljinski kontroler</b> (Bluetooth): križić gore naprijed, dolje natrag, lijevo i desno korak bočno; <b>L/R</b> okret; u letu drži <b>A, B ili Y</b> za super ubrzanje; na tlu drži donju tipku <b>B</b> za brži hod. Pustiš i staneš. Samo <b>gornja tipka X</b> otvara izbornik Ispočetka.</li>
     <li>Bez daljinskog: pogledaj u <b>tlo</b> unutar kruga i drži glavu mirno – krug se napuni i polako kreneš prema toj točki. Podigni pogled i staneš. Čim upotrijebiš daljinski, hodanje pogledom se isključi.</li>
     <li>Kroz kamenje se ne prolazi, ni u letu. Na <b>bilo koji kamen</b> možeš sletjeti i hodati po njegovu vrhu (npr. po nadvojima kruga). S ruba padneš na tlo, a na niske kamene (do pola metra) se popneš.</li>
     <li><b>Ponovni let:</b> pogledaj strogo gore (više od 45°) i pritisni naprijed, ili pogledaj strogo dolje u tlo (više od 45°) i pritisni natrag. Opet poletiš.</li>
@@ -166,7 +166,7 @@ details p{margin:0 0 12px}
    <summary>Karton i žiroskop</summary>
    <p>Mobitel okreni vodoravno i stavi u karton. Pogled prati okret glave (žiroskop). Ako se slika ne okreće s glavom, otvori aplikaciju preko linka u Chromeu – neki prikazi blokiraju senzore. Tada pogled pomičeš povlačenjem prsta.</p>
    <p>Daljinski: upari ga s mobitelom u Bluetooth postavkama (ako ima prekidač, način <b>Game</b>/gamepad). Pritisni bilo koju tipku da ga preglednik prepozna.</p>
-   <p>🕹 <b>Križić / palica</b> gore i dolje: naprijed i natrag (u letu i u hodu), lijevo i desno: korak bočno. <b>L/R</b> (i L2/R2): okret pogleda lijevo i desno. <b>A/B/Y</b>: u letu super ubrzanje (drži), na tlu potvrda. <b>Gornja tipka X</b>: izbornik / potvrda, i u letu. <b>Select/Start</b>: poravnaj pogled ravno naprijed. Na tipkovnici: strelice (lijevo-desno okret), Q/E bočno, Shift ubrzanje, Space potvrda.</p>
+   <p>🕹 <b>Križić / palica</b> gore i dolje: naprijed i natrag (u letu i u hodu), lijevo i desno: korak bočno. <b>L/R</b> (i L2/R2): okret pogleda lijevo i desno. <b>A/B/Y</b>: u letu super ubrzanje (drži). <b>B</b> (donja): na tlu brži hod (drži). <b>Gornja tipka X</b>: izbornik, i u letu. <b>Select/Start</b>: poravnaj pogled ravno naprijed. Na tipkovnici: strelice (lijevo-desno okret), Q/E bočno, Shift ubrzanje, Space potvrda.</p>
    <p>U ⚙ Postavkama vidiš radi li i podesiš brzinu leta i hoda.</p>
    <p>Gumb ✕ gore lijevo vraća na početak.</p>
   </details>
@@ -176,7 +176,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19.6 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.7 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -309,7 +309,7 @@ const P=[];
  for(let k=0;k<6;k++){const y=56+k*9;B(-11,y,1.6,8.5,0.4,0,0,'#7d8a60');B(11,y,1.6,8.5,0.4,0,0,'#7d8a60');}
 })();
 // ---------- v19: izgled (kamen s teksturom, trava)
-const APPV='19.6';
+const APPV='19.7';
 const VIS={round:1,rough:1,gtex:1};
 // šum (ponavljajući, da se tekstura slaže bez šava)
 function h2(x,y,s){let n=(x*374761393+y*668265263+s*1442695041)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967295;}
@@ -584,8 +584,10 @@ function poll(){let f=0,s=0,t=0,rc=false,bo=!!(KEYS.ShiftLeft||KEYS.ShiftRight);
   const b=i=>!!(p.buttons[i]&&p.buttons[i].pressed);if(b(12))f+=1;if(b(13))f-=1;if(b(14))s-=1;if(b(15))s+=1;
   if(b(4))t-=1;if(b(5))t+=1;if(b(6))t-=1;if(b(7))t+=1;if(b(8)||b(9))rc=true;   // v18: L/R = okret, L2/R2 = okret
   const MENU_B=2;   // 8BitDo Micro: gornja tipka X javlja se kao indeks 2 (indeks 3 je lijeva Y – provjereno testom)
+  const RUN_B=1;   // 8BitDo Micro: donja tipka B (redoslijed A 0, B 1, X 2, Y 3)
   if(fall&&[0,1,2,3].some(i=>i!==MENU_B&&b(i)))bo=true;   // u letu A/B/Y = super ubrzanje; X = izbornik uvijek
-  const now=[0,1,2,3].map(b),prev=padPrev[p.index]||[];now.forEach((v,i)=>{if(v&&!prev[i]&&running&&(i===MENU_B||!fall))confirmTap();});padPrev[p.index]=now;
+  if(!fall&&b(RUN_B))bo=true;   // v19.7: na tlu drži B = brži hod
+  const now=[0,1,2,3].map(b),prev=padPrev[p.index]||[];now.forEach((v,i)=>{if(v&&!prev[i]&&running&&(i===MENU_B||phase==='ready'))confirmTap();});   // v19.7: izbornik samo na XpadPrev[p.index]=now;
   const pr=[];p.buttons.forEach((x,i)=>{if(x.pressed)pr.push(i);});
   txt.push('✓ '+p.id.slice(0,40)+'\npalica: '+(p.axes[0]||0).toFixed(2)+' / '+(p.axes[1]||0).toFixed(2)+'\ntipke: '+(pr.join(', ')||'–'));});
  const kk=Object.keys(k);if(kk.length)txt.push('tipkovnica: '+kk.join(', '));
@@ -622,7 +624,7 @@ function doFly(dt){fall.t+=dt;const f=fwd(),pos=rig.position;
 function landed(){const free=fall&&fall.free;fall=null;
  if(free){note('Sletio si.',1800);return;}
  turn=null;note('Sletio si. Svitanje je na sjeveroistoku.',2500);}   // v19.2: bez automatskog okreta prema Suncu
-function padWalk(dt){const f=fwd();f.y=0;if(f.lengthSq()<1e-6)return;f.normalize();const r=new THREE.Vector3(-f.z,0,f.x),sp=1.4*CS.walk,p=rig.position;
+function padWalk(dt){const f=fwd();f.y=0;if(f.lengthSq()<1e-6)return;f.normalize();const r=new THREE.Vector3(-f.z,0,f.x),sp=1.4*CS.walk*(IN.b?2.2:1),p=rig.position;
  const nx=p.x+(f.x*IN.f+r.x*IN.s)*sp*dt,nz=p.z+(f.z*IN.f+r.z*IN.s)*sp*dt;
  if(!blocked(nx,nz)){p.x=nx;p.z=nz;}else if(!blocked(nx,p.z))p.x=nx;else if(!blocked(p.x,nz))p.z=nz;
  p.y=foot+EYE+Math.sin(performance.now()/180)*0.012;}
