@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19.5</title>
+<title>Stonehenge · Svitanje v19.6</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -176,7 +176,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19.5 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.6 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -309,7 +309,7 @@ const P=[];
  for(let k=0;k<6;k++){const y=56+k*9;B(-11,y,1.6,8.5,0.4,0,0,'#7d8a60');B(11,y,1.6,8.5,0.4,0,0,'#7d8a60');}
 })();
 // ---------- v19: izgled (kamen s teksturom, trava)
-const APPV='19.5';
+const APPV='19.6';
 const VIS={round:1,rough:1,gtex:1};
 // šum (ponavljajući, da se tekstura slaže bez šava)
 function h2(x,y,s){let n=(x*374761393+y*668265263+s*1442695041)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967295;}
@@ -774,9 +774,7 @@ function setQL(L){QL=L;
  const ms=L>=3?1024:2048;if(sunL.shadow.mapSize.x!==ms){sunL.shadow.mapSize.set(ms,ms);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}renderer.shadowMap.needsUpdate=true;}
  qualTxt();}
 function stepDown(){if(QL>=3)return;let L=QL+1;if(L===1&&!(grassMesh&&grassMesh.visible))L=2;setQL(L);note('Štednja uključena, slika ostaje glatka.',2200);}
-let shGuard=0;function shadowGuard(dt){shGuard-=dt;if(shGuard>0)return;shGuard=1;
- if(!renderer.shadowMap.enabled||!sunL.castShadow){renderer.shadowMap.enabled=true;sunL.castShadow=true;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});renderer.shadowMap.needsUpdate=true;}}
-function qualTick(rdt){shadowGuard(Math.min(rdt,0.5));if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
+function qualTick(rdt){if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
  if(rdt>0.25)return;   // pojedinačni zastoj (učitavanje, prebacivanje prozora) se ne broji
  fpsAcc+=rdt;fpsN++;fpsT+=rdt;if(fpsT<3)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;fpsT=0;
  if(fps<38){fpsBad++;if(fpsBad>=2){fpsBad=0;stepDown();fpsWarm=2;}}else fpsBad=0;}
