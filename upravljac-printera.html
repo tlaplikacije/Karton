@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upravljač printera · v1</title>
+<style>
+:root{--bg:#15171b;--pan:#20242a;--pan2:#2a2f36;--ink:#f2f2ee;--mut:#9aa0a8;--acc:#ffd84a;--ok:#2fd18a;--red:#ff5a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:var(--ink)}
+button{border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--pan2)}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.35;cursor:default;filter:none}
+button.pri{background:var(--acc);color:#1a1a1a;font-weight:600}
+button.sel{background:var(--acc);color:#1a1a1a;font-weight:600}
+select,input{background:var(--pan2);border:1px solid #3a4048;border-radius:8px;padding:9px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 70px}
+h1{font-size:28px;line-height:1.1;margin:6px 0 4px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--pan);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#st{padding:8px 12px;border-radius:20px;font-size:14px;background:#3d1c1a;color:#ffb3a8}
+#st.on{background:#173a2a;color:#8ff0c0}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:8px;justify-content:center;margin:8px 0}
+.pad button,.zcol button{font-size:22px;padding:0}
+.pad .c{font-size:13px}
+.zcol{display:grid;grid-template-rows:64px 64px;gap:8px;width:72px}
+.zcol button{font-size:15px}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.pos div{background:var(--pan2);border-radius:10px;padding:8px}
+.pos b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.lbl{font-size:13px;color:var(--mut);margin:10px 0 4px}
+#log{height:180px;overflow:auto;background:#0d0f12;border-radius:8px;padding:8px;font:12px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin-top:8px}
+#log .tx{color:var(--acc)}#log .er{color:var(--red)}
+details summary{cursor:pointer;font-weight:600}
+#stop{background:var(--red);color:#fff;font-weight:700}
+#sig{position:fixed;right:10px;bottom:8px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+#sig button{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:13px;font-style:italic}
+#info{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+#info .card{max-width:360px;width:100%}
+.hid{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Upravljač printera</h1>
+  <p class="mut">Spoji 3D printer USB kabelom na laptop i pomiči glavu tipkama. Prvi dio budućeg plotera.</p>
+
+  <div class="card row" style="justify-content:space-between">
+    <div class="row">
+      <button id="conn" class="pri">Spoji printer</button>
+      <label class="row" style="gap:6px"><span class="mut">Brzina veze</span>
+        <select id="baud"><option>115200</option><option>250000</option><option>57600</option></select></label>
+    </div>
+    <span id="st">Nije spojeno</span>
+  </div>
+  <p id="nosup" class="card hid" style="background:#3d1c1a;color:#ffb3a8">Ovaj preglednik ne može razgovarati s USB uređajima. Otvori stranicu u Chromeu ili Edgeu na laptopu (Windows, Mac ili Linux).</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="lbl">Pomak glave (X lijevo desno, Y naprijed natrag) i visina (Z)</div>
+      <div class="row" style="justify-content:center;gap:18px">
+        <div class="pad">
+          <span></span><button data-m="Y" data-d="1" title="Natrag (Y+)">↑</button><span></span>
+          <button data-m="X" data-d="-1" title="Lijevo (X−)">←</button><button class="c" id="homeXY" title="Kući X i Y">Kući<br>XY</button><button data-m="X" data-d="1" title="Desno (X+)">→</button>
+          <span></span><button data-m="Y" data-d="-1" title="Naprijed (Y−)">↓</button><span></span>
+        </div>
+        <div class="zcol">
+          <button data-m="Z" data-d="1" title="Gore (Z+)">Z ↑<br><small>gore</small></button>
+          <button data-m="Z" data-d="-1" title="Dolje (Z−)">Z ↓<br><small>dolje</small></button>
+        </div>
+      </div>
+      <div class="lbl">Korak</div>
+      <div class="row" id="steps">
+        <button data-s="0.1">0,1 mm</button><button data-s="1">1 mm</button><button data-s="10" class="sel">10 mm</button><button data-s="50">50 mm</button>
+      </div>
+      <div class="lbl">Brzina pomaka: <span id="fv">3000</span> mm/min</div>
+      <input id="feed" type="range" min="300" max="6000" step="100" value="3000" style="width:100%;padding:0">
+      <p class="mut" style="margin:8px 0 0">Tipkovnica: strelice za X i Y, Page Up i Page Down za Z.</p>
+    </div>
+
+    <div class="card">
+      <div class="lbl" style="margin-top:0">Položaj glave (mm)</div>
+      <div class="pos"><div>X<b id="px">?</b></div><div>Y<b id="py">?</b></div><div>Z<b id="pz">?</b></div></div>
+      <div class="lbl">Naredbe</div>
+      <div class="row">
+        <button id="homeAll">Kući sve osi</button>
+        <button id="where">Osvježi položaj</button>
+        <button id="motorsOff">Otpusti motore</button>
+        <button id="stop">STOP</button>
+      </div>
+      <p class="mut" style="margin:10px 0 0">Ako printer javi da prvo mora "kući", pritisni Kući sve osi. Kad na glavi bude olovka, pazi na Z dolje i na kući, da olovka ne udari u podlogu. STOP odmah zaustavlja printer; poslije ga moraš ugasiti i upaliti.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Napredno: razgovor s printerom</summary>
+      <div class="row" style="margin-top:10px">
+        <input id="cmd" placeholder="npr. G0 X50 Y50" style="flex:1">
+        <button id="send">Pošalji</button>
+      </div>
+      <div id="log"></div>
+    </details>
+  </div>
+</div>
+
+<div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="iBtn" aria-label="Informacije">i</button></div>
+<div id="info" class="hid"><div class="card">
+  <b>Upravljač printera v1</b><p class="mut" style="margin:4px 0 10px">9. 12. 2026.</p>
+  <p style="font-size:14px">Radi s printerima koji koriste Marlin firmware (Ender, Prusa, Anet i većina drugih). Treba Chrome ili Edge na računalu.</p>
+  <p style="font-size:14px">Kontakt: TLaplikacije@gmail.com</p>
+  <button id="infoX" style="width:100%">Zatvori</button>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let port=null,writer=null,step=10,waiters=[],busy=Promise.resolve(),buf='';
+const btns=()=>document.querySelectorAll('[data-m],#homeXY,#homeAll,#where,#motorsOff,#stop,#send');
+const setUI=on=>{btns().forEach(b=>b.disabled=!on);$('st').textContent=on?'Spojeno':'Nije spojeno';$('st').classList.toggle('on',on);$('conn').textContent=on?'Odspoji':'Spoji printer';};
+setUI(false);
+if(!('serial' in navigator)){$('nosup').classList.remove('hid');$('conn').disabled=true;}
+
+function log(t,c){const L=$('log'),d=document.createElement('div');if(c)d.className=c;d.textContent=t;L.appendChild(d);while(L.children.length>400)L.firstChild.remove();L.scrollTop=L.scrollHeight;}
+
+function onLine(l){
+  l=l.trim();if(!l)return;
+  log(l,/error|halt|kill/i.test(l)?'er':'');
+  const m=l.match(/X:\s*(-?[\d.]+)\s*Y:\s*(-?[\d.]+)\s*Z:\s*(-?[\d.]+)/);
+  if(m){$('px').textContent=(+m[1]).toFixed(1).replace('.',',');$('py').textContent=(+m[2]).toFixed(1).replace('.',',');$('pz').textContent=(+m[3]).toFixed(2).replace('.',',');}
+  if(/home.*first|must home/i.test(l))log('Printer traži da prvo pritisneš Kući sve osi.','er');
+  if(/^ok/.test(l)){const w=waiters.shift();if(w)w();}
+}
+
+async function readLoop(){
+  const dec=new TextDecoderStream();port.readable.pipeTo(dec.writable).catch(()=>{});
+  const r=dec.readable.getReader();
+  try{for(;;){const{value,done}=await r.read();if(done)break;buf+=value;let i;while((i=buf.indexOf('\n'))>=0){onLine(buf.slice(0,i));buf=buf.slice(i+1);}}}
+  catch(e){log('Veza prekinuta: '+e.message,'er');}
+  disconnect(true);
+}
+
+function send(line,wait=true){
+  busy=busy.then(()=>new Promise(async res=>{
+    if(!writer)return res();
+    log('> '+line,'tx');
+    let t;const done=()=>{clearTimeout(t);res();};
+    if(wait){waiters.push(done);t=setTimeout(()=>{const k=waiters.indexOf(done);if(k>=0)waiters.splice(k,1);res();},line.startsWith('G28')?90000:15000);}
+    await writer.write(new TextEncoder().encode(line+'\n'));
+    if(!wait)res();
+  }));
+  return busy;
+}
+
+$('conn').onclick=async()=>{
+  if(port){disconnect();return;}
+  try{
+    port=await navigator.serial.requestPort();
+    await port.open({baudRate:+$('baud').value});
+    writer=port.writable.getWriter();
+    setUI(true);$('st').textContent='Printer se pokreće…';
+    readLoop();
+    await new Promise(r=>setTimeout(r,2500));
+    $('st').textContent='Spojeno';
+    send('M115');send('M114');
+  }catch(e){log('Spajanje nije uspjelo: '+e.message,'er');$('st').textContent='Spajanje nije uspjelo';port=null;}
+};
+
+async function disconnect(silent){
+  const p=port;port=null;waiters.forEach(w=>w());waiters=[];
+  try{writer&&writer.releaseLock();}catch(e){}writer=null;
+  try{if(p&&!silent)await p.close();}catch(e){}
+  setUI(false);
+}
+
+function jog(axis,dir){
+  const f=axis==='Z'?Math.min(+$('feed').value,600):+$('feed').value;
+  send('G91');send('G0 '+axis+(dir*step)+' F'+f);send('G90');send('M114');
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>jog(b.dataset.m,+b.dataset.d));
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{step=+b.dataset.s;document.querySelectorAll('#steps button').forEach(x=>x.classList.toggle('sel',x===b));});
+$('feed').oninput=()=>$('fv').textContent=$('feed').value;
+$('homeXY').onclick=()=>{send('G28 X Y');send('M114');};
+$('homeAll').onclick=()=>{send('G28');send('M114');};
+$('where').onclick=()=>send('M114');
+$('motorsOff').onclick=()=>send('M84');
+$('stop').onclick=()=>{waiters=[];busy=Promise.resolve();send('M112',false);log('Poslan STOP. Ugasi i upali printer prije nastavka.','er');};
+const sendCmd=()=>{const v=$('cmd').value.trim();if(v&&port){send(v);$('cmd').value='';}};
+$('send').onclick=sendCmd;$('cmd').onkeydown=e=>{if(e.key==='Enter')sendCmd();};
+addEventListener('keydown',e=>{
+  if(!port||e.target.tagName==='INPUT')return;
+  const k={ArrowLeft:['X',-1],ArrowRight:['X',1],ArrowUp:['Y',1],ArrowDown:['Y',-1],PageUp:['Z',1],PageDown:['Z',-1]}[e.key];
+  if(k){e.preventDefault();jog(k[0],k[1]);}
+});
+$('iBtn').onclick=()=>$('info').classList.remove('hid');
+$('infoX').onclick=()=>$('info').classList.add('hid');
+}
+</script>
+</body>
+</html>
