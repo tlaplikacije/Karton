@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19.3</title>
+<title>Stonehenge · Svitanje v19.4</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -109,7 +109,7 @@ details p{margin:0 0 12px}
  </details>
  <details open><summary>Prikaz</summary>
   <label class="chk"><input type="checkbox" id="grassOn"> Trava s vlatima oko tebe (zahtjevnije za mobitel)</label>
-  <p class="hint">Ako slika počne zapinjati, aplikacija sama uključi štednju: prvo isključi travu s vlatima, zatim smanji oštrinu, pa pojednostavi sjene, a sjene isključi tek na kraju. Gumbom ispod vraćaš punu kvalitetu.</p>
+  <p class="hint">Ako slika počne zapinjati, aplikacija sama uključi štednju: prvo isključi travu s vlatima, zatim smanji oštrinu, pa pojednostavi sjene. Sjene se nikad ne isključuju. Gumbom ispod vraćaš punu kvalitetu.</p>
   <p class="hint">Sada: <b id="qinfo" style="color:var(--sun)">Puna kvaliteta</b></p>
   <button class="sbtn" id="qReset" style="margin:0 0 12px">Vrati punu kvalitetu</button>
  </details>
@@ -176,7 +176,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19.3 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.4 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -209,7 +209,7 @@ const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(75,1,0.05,3000);
 const rig=new THREE.Object3D();rig.add(camera);scene.add(rig);
@@ -513,6 +513,7 @@ function applySky(t){const s=sunAt(t),h=s.alt*RAD,d=s.daz*RAD;
  hemi.intensity=0.12+0.78*p;hemi.color.setRGB(0.45+0.35*p,0.52+0.3*p,0.75+0.1*p);
  const li=THREE.MathUtils.clamp((s.e+SUN_R)/1.5,0,1)*1.5;sunL.intensity=li;
  sunL.position.set(dir.x*300,Math.max(dir.y,0.01)*300,dir.z*300);sunL.target.position.set(0,0,0);
+ if(!applySky.ld||applySky.ld.angleTo(sunL.position)>0.0015){applySky.ld=sunL.position.clone();renderer.shadowMap.needsUpdate=true;}   // v19.4: sjena se preračuna samo kad se Sunce pomakne
  const fc=new THREE.Color().setRGB(0.02+0.6*p,0.025+0.545*p,0.05+0.52*p);scene.fog.color.copy(fc);
  groundMat.color.setRGB(0.12+0.22*p,0.17+0.33*p,0.09+0.13*p);}
 
@@ -763,16 +764,15 @@ $('spCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter
 
 // ---------- v19.3: automatska štednja (ako slika stvarno zapinje, korak po korak smanjuje zahtjevnost; sjene se gase zadnje)
 let QL=0,fpsAcc=0,fpsN=0,fpsT=0,fpsWarm=4,fpsBad=0;
-const QSTEP=['Puna kvaliteta','Štednja 1: bez trave s vlatima','Štednja 2: manja oštrina slike','Štednja 3: jednostavnije sjene','Štednja 4: bez sjena'];
+const QSTEP=['Puna kvaliteta','Štednja 1: bez trave s vlatima','Štednja 2: manja oštrina slike','Štednja 3: jednostavnije sjene'];
 function qualTxt(){const e=document.getElementById('qinfo');if(e)e.textContent=QSTEP[QL];}
 function setQL(L){QL=L;
  if(L>=1)setGrass(false);else setGrass(!!CS.grass);
  const pr=L>=2?1:Math.min(window.devicePixelRatio||1,1.6);if(renderer.getPixelRatio()!==pr){renderer.setPixelRatio(pr);resize();}
  const rs=L>=2?960:1280;if(RT.width!==rs)RT.setSize(rs,rs);
- const ms=L>=3?1024:2048;if(sunL.shadow.mapSize.x!==ms){sunL.shadow.mapSize.set(ms,ms);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}}
- const sh=L<4;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;sunL.castShadow=sh;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});}
+ const ms=L>=3?1024:2048;if(sunL.shadow.mapSize.x!==ms){sunL.shadow.mapSize.set(ms,ms);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}renderer.shadowMap.needsUpdate=true;}
  qualTxt();}
-function stepDown(){if(QL>=4)return;let L=QL+1;if(L===1&&!(grassMesh&&grassMesh.visible))L=2;setQL(L);note('Štednja uključena, slika ostaje glatka.',2200);}
+function stepDown(){if(QL>=3)return;let L=QL+1;if(L===1&&!(grassMesh&&grassMesh.visible))L=2;setQL(L);note('Štednja uključena, slika ostaje glatka.',2200);}
 function qualTick(rdt){if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
  if(rdt>0.25)return;   // pojedinačni zastoj (učitavanje, prebacivanje prozora) se ne broji
  fpsAcc+=rdt;fpsN++;fpsT+=rdt;if(fpsT<3)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;fpsT=0;
