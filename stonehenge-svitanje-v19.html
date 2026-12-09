@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19</title>
+<title>Stonehenge · Svitanje v19.1</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -134,6 +134,7 @@ details p{margin:0 0 12px}
    <ol>
     <li>Nakon ▶ KRENI <b>lebdiš na mjestu</b> visoko iznad Avenije. Dok držiš naprijed, letiš točno onamo kamo gledaš (pogled gore – penješ se, pogled dolje – spuštaš se). Pustiš – staneš u zraku.</li>
     <li>Bez daljinskog: <b>drži prst na ekranu</b> (ili drži tipku kartona) – letiš naprijed dok ga držiš.</li>
+    <li><b>Na ekranu, bez kartona:</b> pritisni i drži <b>ciljnik u sredini ekrana</b> i ideš naprijed, i u hodu i u letu. Ako dok držiš povučeš prst lijevo ili desno, skrećeš. Pustiš i staneš.</li>
     <li><b>Slijetanje:</b> spusti se do tla unutar nasipa. Kad sletiš, pogled se blago okrene prema izlasku Sunca. Oko 45. sekunde dobiješ upozorenje da se spustiš u krug prije svitanja.</li>
     <li><b>Daljinski kontroler</b> (Bluetooth): križić gore naprijed, dolje natrag, lijevo i desno korak bočno; <b>L/R</b> okret; u letu drži <b>A, B ili Y</b> – super ubrzanje. Pustiš – staneš. <b>Gornja tipka X</b> – izbornik Ispočetka (uvijek).</li>
     <li>Bez daljinskog: pogledaj u <b>tlo</b> unutar kruga i drži glavu mirno – krug se napuni i polako kreneš prema toj točki. Podigni pogled i staneš. Čim upotrijebiš daljinski, hodanje pogledom se isključi.</li>
@@ -174,7 +175,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.1 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -588,6 +589,7 @@ function poll(){let f=0,s=0,t=0,rc=false,bo=!!(KEYS.ShiftLeft||KEYS.ShiftRight);
  padTxt=txt.join('\n\n')||'Nije prepoznat. Pritisni neku tipku na daljinskom.';
  if(rc&&!padRec&&running&&!spect){recenter();note('Pogled poravnat.',1800);}padRec=rc;
  if(fall&&ds&&!ds.moved&&performance.now()-ds.t>450)f+=1;   // držiš ekran / tipku kartona = naprijed (samo u letu)
+ else if(!vr&&ds&&ds.center&&performance.now()-ds.t>180)f+=1;   // v19.1: na ekranu drži ciljnik u sredini = naprijed (povlačenjem skrećeš)
  IN.b=bo;IN.f=THREE.MathUtils.clamp(f,-1,1);IN.s=THREE.MathUtils.clamp(s,-1,1);IN.t=THREE.MathUtils.clamp(t,-1,1);IN.active=Math.abs(IN.f)+Math.abs(IN.s)>0;if((IN.active||IN.t)&&running&&!(ds&&!ds.moved))padUsed=true;}
 // ---------- let kao Superman: letiš kamo gledaš, palica dodaje brzinu, kočenje i bočni pomak
 stones.forEach(m=>m.updateMatrixWorld());
@@ -819,11 +821,12 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')$('info').hidden=true;
 
 // dodir: kratki dodir = potvrda (tipka kartona), povlačenje = pogled
 let lx=0,ly=0;
-canvas.addEventListener('pointerdown',e=>{ds={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};lx=e.clientX;ly=e.clientY;canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();ds={x:e.clientX,y:e.clientY,t:performance.now(),moved:false,center:Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<70};lx=e.clientX;ly=e.clientY;canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!ds)return;const dx=e.clientX-ds.x,dy=e.clientY-ds.y;if(Math.abs(dx)+Math.abs(dy)>8)ds.moved=true;
  const mx=e.clientX-lx,my=e.clientY-ly;lx=e.clientX;ly=e.clientY;
  if(ds.moved){dragYaw+=mx*0.004;if(!gotOri)dragPitch=THREE.MathUtils.clamp(dragPitch+my*0.004,-1.4,1.4);}});
-canvas.addEventListener('pointerup',()=>{if(ds&&!ds.moved&&performance.now()-ds.t<450)confirmTap();ds=null;});
+canvas.addEventListener('pointerup',()=>{if(ds&&!ds.moved&&performance.now()-ds.t<(ds.center&&phase==='run'&&!vr?180:450))confirmTap();ds=null;});
+canvas.addEventListener('pointercancel',()=>{ds=null;});
 window.addEventListener('keydown',e=>{KEYS[e.code]=1;if(e.code.startsWith('Arrow'))e.preventDefault();if(!running||e.repeat)return;if(e.code==='Space'||e.code==='Enter')confirmTap();});
 })();
 </script>
