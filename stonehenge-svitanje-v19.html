@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Stonehenge · Svitanje v19.4</title>
+<title>Stonehenge · Svitanje v19.5</title>
 <style>
 :root{--bg:#0d1420;--panel:#162030;--ink:#eef1ee;--muted:#9fb0bd;--line:#2b3a4c;--sun:#f0a050;--f-d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--f-b:'IBM Plex Sans','Segoe UI',Roboto,sans-serif}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--f-b);overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -140,7 +140,7 @@ details p{margin:0 0 12px}
     <li><b>Daljinski kontroler</b> (Bluetooth): križić gore naprijed, dolje natrag, lijevo i desno korak bočno; <b>L/R</b> okret; u letu drži <b>A, B ili Y</b> – super ubrzanje. Pustiš – staneš. <b>Gornja tipka X</b> – izbornik Ispočetka (uvijek).</li>
     <li>Bez daljinskog: pogledaj u <b>tlo</b> unutar kruga i drži glavu mirno – krug se napuni i polako kreneš prema toj točki. Podigni pogled i staneš. Čim upotrijebiš daljinski, hodanje pogledom se isključi.</li>
     <li>Kroz kamenje se ne prolazi, ni u letu. Na <b>bilo koji kamen</b> možeš sletjeti i hodati po njegovu vrhu (npr. po nadvojima kruga). S ruba padneš na tlo, a na niske kamene (do pola metra) se popneš.</li>
-    <li><b>Ponovni let:</b> pogledaj strogo gore (više od 45°) i pritisni naprijed – opet poletiš.</li>
+    <li><b>Ponovni let:</b> pogledaj strogo gore (više od 45°) i pritisni naprijed, ili pogledaj strogo dolje u tlo (više od 45°) i pritisni natrag. Opet poletiš.</li>
     <li>Početak: pogledaj gumb <b>▶ KRENI</b> ili pritisni tipku na kartonu / daljinskom.</li>
     <li>Ispočetka: pritisni tipku (na ekranu dodirni brojač dolje desno) i odaberi <b>⌂ Početak</b> (ponovno let) ili <b>↻ Odavde</b> (svitanje ispočetka s mjesta gdje stojiš).</li>
    </ol>
@@ -176,7 +176,7 @@ details p{margin:0 0 12px}
 <div id="sig">© 2026 Toni Lončar · CC BY-NC <button id="bInfo" aria-label="Informacije">i</button></div>
 <div id="info" hidden><div class="box">
  <button id="bInfoX" aria-label="Zatvori">✕</button>
- <b>Stonehenge · Svitanje</b><br>Verzija 19.4 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
+ <b>Stonehenge · Svitanje</b><br>Verzija 19.5 · 9. 12. 2026.<br>Autor: Toni Lončar<br>Kontakt: TLaplikacije@gmail.com<br>© 2026 Toni Lončar · CC BY-NC<br><br>
  Model Stonehengea preuzet iz aplikacije Astroarheologija (raspored kamenja prema planu Nash i sur. 2021., pojednostavljen).<br>Promatranje: PeerJS (MIT).<br><br>
  Izrađeno uz pomoć AI alata (Claude)
 </div></div>
@@ -309,6 +309,7 @@ const P=[];
  for(let k=0;k<6;k++){const y=56+k*9;B(-11,y,1.6,8.5,0.4,0,0,'#7d8a60');B(11,y,1.6,8.5,0.4,0,0,'#7d8a60');}
 })();
 // ---------- v19: izgled (kamen s teksturom, trava)
+const APPV='19.5';
 const VIS={round:1,rough:1,gtex:1};
 // šum (ponavljajući, da se tekstura slaže bez šava)
 function h2(x,y,s){let n=(x*374761393+y*668265263+s*1442695041)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967295;}
@@ -653,7 +654,7 @@ function gaze(dt){
  if(phase==='ready'){ringOff();drawRet(0,false);return;}
  settle(dt);
  // ponovni let: pogled strogo gore (više od 45°) + naprijed
- if(IN.f>0.3&&fwd().y>0.707){fall={t:0,yaw:0,free:true};stopWalk();turn=null;vy=0;ringOff();note('Polijećeš!',1500);return;}
+ if((IN.f>0.3&&fwd().y>0.707)||(IN.f<-0.3&&fwd().y<-0.707)){fall={t:0,yaw:0,free:true};stopWalk();turn=null;vy=0;ringOff();note('Polijećeš!',1500);return;}
  if(turn){const st=turn.left*Math.min(1,dt*1.4);rig.rotation.y+=st;turn.left-=st;if(Math.abs(turn.left)<0.002)turn=null;}
  if(IN.active||padUsed){stopWalk();ringOff();lastHit=null;drawRet(0,false);if(IN.active)padWalk(dt);return;}
  const hits=ray.intersectObjects([ground,...stones],false);const h=hits[0];
@@ -703,7 +704,7 @@ const r2=v=>Math.round(v*100)/100,r4=v=>Math.round(v*10000)/10000;
 const wp=new THREE.Vector3(),wq=new THREE.Quaternion();
 function sendState(dt){if(!conns.length)return;sendT-=dt;if(sendT>0)return;sendT=0.066;
  camera.updateMatrixWorld();camera.getWorldPosition(wp);camera.getWorldQuaternion(wq);
- const m={p:[r2(wp.x),r2(wp.y),r2(wp.z)],q:[r4(wq.x),r4(wq.y),r4(wq.z),r4(wq.w)],T:r2(T),ph:phase,pz:tPz?1:0};
+ const m={p:[r2(wp.x),r2(wp.y),r2(wp.z)],q:[r4(wq.x),r4(wq.y),r4(wq.z),r4(wq.w)],T:r2(T),ph:phase,pz:tPz?1:0,v:APPV};
  conns.forEach(c=>{try{if(c.open)c.send(m);}catch(e){}});}
 function watch(){const code=$('spCode').value.trim();if(!/^\d{4}$/.test(code)){setSp('Upiši kod od 4 znamenke.');return;}
  if(typeof Peer==='undefined'){setSp('Promatranje ovdje nije dostupno.');return;}
@@ -739,7 +740,7 @@ function spectFrame(dt){const d=spState;
   if(performance.now()-tCtl>1500){T=d.T;tPz=!!d.pz;}else if(!tPz&&d.ph==='run'&&!tDrag)T=Math.min(T+dt,T_MAX*4);phase=d.ph;}
  tSend-=dt;if(tDirty>0&&tSend<=0&&spConn&&spConn.open){tSend=0.08;tDirty--;try{spConn.send({tc:{T:r2(T),p:tPz?1:0}});}catch(e){}}
  if(!tDrag)$('tSl').value=Math.min(T,T_MAX);$('tLbl').textContent=clockTxt(T);$('tPlay').textContent=tPz?'▶':'⏸';$('tPlay').title=tPz?'Pusti vrijeme':'Zaustavi vrijeme';
- spUi-=dt;if(spUi<=0){spUi=0.5;const old=performance.now()-spLast>3000;$('spst2').textContent=!d?'Čekam promatrača…':(old?'Veza zastaje…':(phase==='ready'?'Promatrač još nije krenuo':'Uživo'));}
+ spUi-=dt;if(spUi<=0){spUi=0.5;const old=performance.now()-spLast>3000;$('spst2').textContent=(!d?'Čekam promatrača…':(old?'Veza zastaje…':(phase==='ready'?'Promatrač još nije krenuo':'Uživo')))+' · v'+APPV+(d&&d.v?' / karton v'+d.v:'');}
  const dir=new THREE.Vector3(0,0,-1).applyQuaternion(spv.Q),yaw=Math.atan2(-dir.x,-dir.z);
  avatar.position.copy(spv.P);avatar.rotation.set(0,yaw,0);avatar.scale.setScalar(spMode==='top'?5:1);const gl=spMode==='top'?30:10;rig.rotation.set(0,0,0);
  if(spMode==='eyes'){avatar.visible=gazeLine.visible=false;reticle.visible=true;rig.position.copy(spv.P);camera.position.set(0,0,0);camera.quaternion.copy(spv.Q);}
@@ -765,7 +766,7 @@ $('spCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter
 // ---------- v19.3: automatska štednja (ako slika stvarno zapinje, korak po korak smanjuje zahtjevnost; sjene se gase zadnje)
 let QL=0,fpsAcc=0,fpsN=0,fpsT=0,fpsWarm=4,fpsBad=0;
 const QSTEP=['Puna kvaliteta','Štednja 1: bez trave s vlatima','Štednja 2: manja oštrina slike','Štednja 3: jednostavnije sjene'];
-function qualTxt(){const e=document.getElementById('qinfo');if(e)e.textContent=QSTEP[QL];}
+function qualTxt(){const e=document.getElementById('qinfo');if(e)e.textContent=QSTEP[QL]+' · verzija '+APPV;}
 function setQL(L){QL=L;
  if(L>=1)setGrass(false);else setGrass(!!CS.grass);
  const pr=L>=2?1:Math.min(window.devicePixelRatio||1,1.6);if(renderer.getPixelRatio()!==pr){renderer.setPixelRatio(pr);resize();}
@@ -773,7 +774,9 @@ function setQL(L){QL=L;
  const ms=L>=3?1024:2048;if(sunL.shadow.mapSize.x!==ms){sunL.shadow.mapSize.set(ms,ms);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null;}renderer.shadowMap.needsUpdate=true;}
  qualTxt();}
 function stepDown(){if(QL>=3)return;let L=QL+1;if(L===1&&!(grassMesh&&grassMesh.visible))L=2;setQL(L);note('Štednja uključena, slika ostaje glatka.',2200);}
-function qualTick(rdt){if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
+let shGuard=0;function shadowGuard(dt){shGuard-=dt;if(shGuard>0)return;shGuard=1;
+ if(!renderer.shadowMap.enabled||!sunL.castShadow){renderer.shadowMap.enabled=true;sunL.castShadow=true;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});renderer.shadowMap.needsUpdate=true;}}
+function qualTick(rdt){shadowGuard(Math.min(rdt,0.5));if(!running)return;if(fpsWarm>0){fpsWarm-=Math.min(rdt,0.1);return;}
  if(rdt>0.25)return;   // pojedinačni zastoj (učitavanje, prebacivanje prozora) se ne broji
  fpsAcc+=rdt;fpsN++;fpsT+=rdt;if(fpsT<3)return;const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;fpsT=0;
  if(fps<38){fpsBad++;if(fpsBad>=2){fpsBad=0;stepDown();fpsWarm=2;}}else fpsBad=0;}
